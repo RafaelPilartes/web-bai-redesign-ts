@@ -41,12 +41,12 @@ export function ConceptModalProvider({ children }: { children: ReactNode }) {
           </h2>
           <p className="mt-3 text-[16px] leading-relaxed text-slate">{copy.common.modal.body}</p>
           <p className="mt-3 text-[16px] leading-relaxed text-slate">{copy.common.modal.next}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-2.5">
             <a
               href={request?.href}
               target="_blank"
               rel="noreferrer noopener"
-              className="press inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy px-6 text-[15px] font-medium text-white hover:bg-navy-600"
+              className="press inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-navy px-6 text-[15px] font-medium text-white hover:bg-navy-600"
             >
               {copy.common.modal.go} <Arrow />
             </a>

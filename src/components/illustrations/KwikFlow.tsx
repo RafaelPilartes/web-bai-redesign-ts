@@ -79,17 +79,13 @@ export function KwikFlow({ tone = 'dark', className = '' }: { tone?: 'dark' | 'l
     { scope: root, dependencies: [reduced] },
   )
 
-  const node = (x: number, y: number, label: string, sub?: string, extra = '') => (
-    <g className={extra}>
+  const node = (x: number, y: number, label: string, icon: string) => (
+    <g>
       <circle cx={x} cy={y} r="30" fill={dark ? 'rgba(255,255,255,0.06)' : '#ffffff'} stroke={soft} strokeWidth="1.5" />
+      <path d={icon} transform={`translate(${x - 12} ${y - 12})`} fill="none" stroke={ink} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
       <text x={x} y={y + 54} textAnchor="middle" fill={ink} style={{ font: '500 15px "Rubik Variable", sans-serif' }}>
         {label}
       </text>
-      {sub && (
-        <text x={x} y={y + 74} textAnchor="middle" fill={muted} style={{ font: '400 12.5px "Rubik Variable", sans-serif' }}>
-          {sub}
-        </text>
-      )}
     </g>
   )
 
@@ -100,7 +96,7 @@ export function KwikFlow({ tone = 'dark', className = '' }: { tone?: 'dark' | 'l
           <stop offset="0" stopColor="#00A1E0" stopOpacity="0.9" />
           <stop offset="1" stopColor="#00A1E0" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="kw-line" x1="0" x2="1">
+        <linearGradient id="kw-line" gradientUnits="userSpaceOnUse" x1="90" y1="150" x2="330" y2="150">
           <stop offset="0" stopColor="#00A1E0" stopOpacity="0.2" />
           <stop offset="1" stopColor="#00A1E0" />
         </linearGradient>
@@ -152,8 +148,8 @@ export function KwikFlow({ tone = 'dark', className = '' }: { tone?: 'dark' | 'l
         {t.hub}
       </text>
 
-      {node(580, 80, t.other)}
-      {node(580, 220, t.wallet)}
+      {node(580, 80, t.other, 'M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18')}
+      {node(580, 220, t.wallet, 'M4 7h14a2 2 0 0 1 2 2v9H4zM4 7l11-3v3M15 12.5h3')}
       <g className="kw-done" opacity="0">
         <circle cx="603" cy="58" r="11" fill="#2BD4A4" />
         <path d="m598 58 4 4 7-8" fill="none" stroke="#000E23" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />

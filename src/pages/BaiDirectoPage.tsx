@@ -28,14 +28,23 @@ function PaymentFlow() {
   useGSAP(
     () => {
       if (reduced) return
+      // Pin just under the concept strip and the header, whatever their height.
+      const offset = () => {
+        const css = getComputedStyle(document.documentElement)
+        return parseFloat(css.getPropertyValue('--strip-h')) + parseFloat(css.getPropertyValue('--header-h')) + 12
+      }
       stRef.current = ScrollTrigger.create({
         trigger: pinRef.current,
-        start: 'top top+=' + 96,
+        start: () => `top top+=${offset()}`,
         end: () => `+=${window.innerHeight * 0.55 * PAYMENT_STEPS}`,
         pin: true,
         onUpdate: (self) => vm.fromProgress(self.progress),
       })
-      gsap.to('.flow-bar', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: pinRef.current, start: 'top top+=96', end: () => `+=${window.innerHeight * 0.55 * PAYMENT_STEPS}`, scrub: true } })
+      gsap.to('.flow-bar', {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: pinRef.current, start: () => `top top+=${offset()}`, end: () => `+=${window.innerHeight * 0.55 * PAYMENT_STEPS}`, scrub: true },
+      })
     },
     { scope: pinRef, dependencies: [reduced] },
   )
@@ -46,12 +55,20 @@ function PaymentFlow() {
     window.scrollTo({ top: st.start + ((i + 0.5) / PAYMENT_STEPS) * (st.end - st.start), behavior: 'smooth' })
   }
 
+  const heading = (
+    <>
+      <Eyebrow>{d.eyebrow}</Eyebrow>
+      <h2 className="text-[clamp(1.9rem,1rem+2.6vw,3.2rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-navy">{d.flowTitle}</h2>
+      <p className="mt-3 text-[16px] text-slate">{d.flowLead}</p>
+    </>
+  )
+
   return (
-    <div ref={pinRef} className="grid items-center gap-8 lg:min-h-[calc(100svh-140px)] lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
+    <>
+    <div className="mb-10 lg:hidden">{heading}</div>
+    <div ref={pinRef} className="grid items-center gap-6 lg:min-h-[calc(100svh-140px)] lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
       <div className="order-2 lg:order-1">
-        <Eyebrow>{d.eyebrow}</Eyebrow>
-        <h2 className="text-[clamp(1.9rem,1rem+2.6vw,3.2rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-navy">{d.flowTitle}</h2>
-        <p className="mt-3 text-[16px] text-slate">{d.flowLead}</p>
+        <div className="hidden lg:block">{heading}</div>
         <ol className="relative mt-8 hidden space-y-1 pl-5 lg:block">
           <span className="absolute top-2 bottom-2 left-0 w-[2px] rounded-full bg-mist" aria-hidden="true">
             <span className="flow-bar block h-full w-full origin-top scale-y-0 rounded-full bg-sky" />
@@ -76,7 +93,7 @@ function PaymentFlow() {
           ))}
         </ol>
         {/* Phone-sized: only the current step, with dots */}
-        <div className="mt-6 lg:hidden" aria-live="polite">
+        <div className="lg:hidden" aria-live="polite">
           <p className="text-[13px] text-sky-ink tabular">
             0{vm.step + 1} / 0{PAYMENT_STEPS}
           </p>
@@ -100,7 +117,7 @@ function PaymentFlow() {
         </div>
       </div>
       <div className="order-1 flex justify-center lg:order-2">
-        <PhoneFrame className="h-[min(54svh,540px)] lg:h-[min(72svh,640px)]">
+        <PhoneFrame className="h-[min(50svh,520px)] lg:h-[min(72svh,640px)]">
           <AppScreens active={vm.step} />
         </PhoneFrame>
       </div>
@@ -111,6 +128,7 @@ function PaymentFlow() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

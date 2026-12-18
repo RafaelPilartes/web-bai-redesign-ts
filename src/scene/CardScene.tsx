@@ -159,10 +159,21 @@ function CardMesh({ card, flipRef, interactive, fill, onReady }: Required<Pick<C
       <group ref={spinner}>
         <mesh geometry={body} material={edge} position={[0, 0, -D / 2]} />
         <mesh geometry={face} position={[0, 0, D / 2 + 0.0015]}>
-          <meshPhysicalMaterial map={front} roughness={0.32} metalness={0.25} clearcoat={1} clearcoatRoughness={0.06} iridescence={0.35} iridescenceIOR={1.4} />
+          <meshPhysicalMaterial
+            map={front}
+            emissiveMap={front}
+            emissive="#ffffff"
+            emissiveIntensity={0.42}
+            roughness={0.32}
+            metalness={0.2}
+            clearcoat={1}
+            clearcoatRoughness={0.06}
+            iridescence={0.35}
+            iridescenceIOR={1.4}
+          />
         </mesh>
         <mesh geometry={face} position={[0, 0, -D / 2 - 0.0015]} rotation={[0, Math.PI, 0]}>
-          <meshPhysicalMaterial map={back} roughness={0.45} metalness={0.2} clearcoat={0.8} clearcoatRoughness={0.12} />
+          <meshPhysicalMaterial map={back} emissiveMap={back} emissive="#ffffff" emissiveIntensity={0.35} roughness={0.45} metalness={0.2} clearcoat={0.8} clearcoatRoughness={0.12} />
         </mesh>
       </group>
     </group>
@@ -205,7 +216,7 @@ export default function CardScene({ card, flipRef, interactive = true, fill = 0.
   }, [])
 
   return (
-    <div ref={wrap} className={className} aria-hidden="true">
+    <div ref={wrap} className={className} aria-hidden="true" data-card-stage>
       <Canvas
         frameloop={visible ? 'always' : 'never'}
         dpr={[1, 2]}

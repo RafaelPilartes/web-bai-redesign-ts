@@ -50,7 +50,7 @@ export function CssCard({ card, flipRef, interactive = true, fill = 0.7, onReady
       cy += (py - cy) * 0.08
       const flip = (flipRef?.current ?? 0) * 180
       if (tiltRef.current) {
-        tiltRef.current.style.transform = `rotateY(${flip + cx * 18}deg) rotateX(${-cy * 14}deg) rotateZ(-4deg)`
+        tiltRef.current.style.transform = `rotateY(${flip + cx * 18}deg) rotateX(${-cy * 14}deg) rotateZ(4.5deg)`
       }
       if (sheenRef.current) {
         sheenRef.current.style.background = `radial-gradient(60% 80% at ${50 + cx * 40}% ${40 + cy * 40}%, rgb(255 255 255 / 0.32), transparent 60%)`

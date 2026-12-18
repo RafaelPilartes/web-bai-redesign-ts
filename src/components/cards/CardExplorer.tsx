@@ -4,6 +4,7 @@ import { Flip } from 'gsap/Flip'
 import { useLayoutEffect, useRef } from 'react'
 import { useLocale } from '../../hooks/useLocale'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
+import { keepTogether } from '../../services/format'
 import type { CardFilter } from '../../types/card.type'
 import { useCardsViewModel } from '../../viewmodels/useCardsViewModel'
 import { ConceptAction } from '../ui/Button'
@@ -45,10 +46,10 @@ export function CardExplorer() {
 
   return (
     <div>
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
         {/* Card and details, sticky on desktop */}
         <div className="lg:sticky lg:top-[calc(var(--strip-h)+var(--header-h)+24px)] lg:self-start">
-          <div className="relative h-[230px] sm:h-[320px]">
+          <div className="relative h-[240px] sm:h-[360px]">
             <CardStage card={s} fill={0.92} className="absolute inset-0" />
           </div>
           <div className="mt-4 rounded-[28px] bg-white/[0.06] p-6 ring-1 ring-white/10 ring-inset sm:p-7" aria-live="polite">
@@ -67,7 +68,7 @@ export function CardExplorer() {
               {s.facts.map((f) => (
                 <div key={f.label.pt}>
                   <dt className="text-haze">{f.label[locale]}</dt>
-                  <dd className="mt-0.5 font-medium">{f.value[locale]}</dd>
+                  <dd className="mt-0.5 font-medium">{keepTogether(f.value[locale])}</dd>
                 </div>
               ))}
             </dl>

@@ -28,7 +28,7 @@ export function TransferenciasPage() {
 
       <Section tone="light" source={OFFICIAL.kwikNews}>
         <div className="mb-12 max-w-[720px]">
-          <Eyebrow>{t.how}</Eyebrow>
+          <Eyebrow>{t.howEyebrow}</Eyebrow>
           <RevealText className="text-title font-semibold tracking-[-0.035em] text-navy">{t.how}</RevealText>
         </div>
         <RevealGroup as="ol" className="grid gap-4 md:grid-cols-3">
@@ -48,7 +48,7 @@ export function TransferenciasPage() {
         <RevealGroup className="grid gap-px overflow-hidden rounded-[28px] bg-white/10 sm:grid-cols-3">
           {t.facts.map((f) => (
             <div key={f.k} className="bg-[color-mix(in_oklab,var(--tint)_88%,white)] p-8 sm:p-10">
-              <p className="text-[clamp(2.4rem,1.4rem+3vw,4rem)] leading-none font-semibold tracking-[-0.04em] text-sky">{f.k}</p>
+              <p className="text-[clamp(2rem,1.2rem+2vw,3.2rem)] leading-none font-semibold tracking-[-0.04em] text-sky">{f.k}</p>
               <p className="mt-3 text-[16px] text-haze">{f.v}</p>
             </div>
           ))}
@@ -58,7 +58,7 @@ export function TransferenciasPage() {
       <Section tone="paper" source={OFFICIAL.emisKwik}>
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <Eyebrow>{t.who}</Eyebrow>
+            <Eyebrow>{t.whoEyebrow}</Eyebrow>
             <RevealText className="max-w-[18ch] text-[clamp(1.9rem,1rem+2.4vw,3rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-navy">{t.who}</RevealText>
             <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-slate">{t.whoBody}</p>
           </div>

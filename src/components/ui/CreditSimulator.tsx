@@ -46,7 +46,7 @@ export function CreditSimulator() {
               id="sim-amount"
               type="range"
               className="range"
-              min={L.minAmount}
+              min={50_000}
               max={L.maxAmount}
               step={50_000}
               value={vm.amount}

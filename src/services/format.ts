@@ -1,5 +1,10 @@
 import type { Locale } from '../types/locale.type'
 
+/** Keeps amounts like "Kz 5 000" on one line. */
+export function keepTogether(text: string): string {
+  return text.replace(/(Kz|USD) (\d)/g, '$1\u00a0$2').replace(/(\d) (\d{3})/g, '$1\u00a0$2').replace(/(\d) (\d{3})/g, '$1\u00a0$2')
+}
+
 const tag = (locale: Locale) => (locale === 'pt' ? 'pt-PT' : 'en-GB')
 
 /** "Kz 1 234 567" in Portuguese, "Kz 1,234,567" in English. */

@@ -22,16 +22,16 @@ export function CambioPage() {
           {h.at} {time} · {formatDate(CONSULTED_ON, locale)}
         </p>
         <div className="mt-6 overflow-x-auto rounded-[24px] ring-1 ring-mist">
-          <table className="w-full min-w-[420px] text-left text-[15.5px] tabular">
+          <table className="w-full text-left text-[15px] tabular sm:text-[15.5px]">
             <thead className="bg-paper text-[13px] text-slate">
               <tr>
-                <th scope="col" className="px-5 py-3 font-normal">
+                <th scope="col" className="px-4 py-3 font-normal sm:px-5">
                   {locale === 'pt' ? 'Moeda' : 'Currency'}
                 </th>
-                <th scope="col" className="px-5 py-3 text-right font-normal">
+                <th scope="col" className="px-4 py-3 text-right font-normal sm:px-5">
                   {h.buy} (Kz)
                 </th>
-                <th scope="col" className="px-5 py-3 text-right font-normal">
+                <th scope="col" className="px-4 py-3 text-right font-normal sm:px-5">
                   {h.sell} (Kz)
                 </th>
               </tr>
@@ -39,11 +39,11 @@ export function CambioPage() {
             <tbody>
               {rates.map((r) => (
                 <tr key={r.code} className="border-t border-mist">
-                  <th scope="row" className="px-5 py-4 font-semibold text-navy">
+                  <th scope="row" className="px-4 py-4 font-semibold text-navy sm:px-5">
                     {r.code}
                   </th>
-                  <td className="px-5 py-4 text-right">{formatNumber(r.buy, locale)}</td>
-                  <td className="px-5 py-4 text-right">{formatNumber(r.sell, locale)}</td>
+                  <td className="px-4 py-4 text-right sm:px-5">{formatNumber(r.buy, locale)}</td>
+                  <td className="px-4 py-4 text-right sm:px-5">{formatNumber(r.sell, locale)}</td>
                 </tr>
               ))}
             </tbody>

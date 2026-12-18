@@ -40,7 +40,7 @@
 }
 
 html {
-  background: var(--color-paper);
+  background: var(--color-abyss); /* night blue behind everything: no white flash before the opening */
   color: var(--color-abyss);
   font-family: var(--font-sans);
   scroll-padding-top: calc(var(--strip-h) + var(--header-h) + 16px);

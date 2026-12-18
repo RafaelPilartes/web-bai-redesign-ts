@@ -99,7 +99,8 @@ export const pt = {
     sub: { accounts: 'Contas', cards: 'Cartões', credit: 'Crédito', more: 'Poupança e seguros' },
     accounts: {
       title: 'Contas',
-      lead: 'Quatro contas, quatro situações. Todas trazem cartão Multicaixa.',
+      heading: 'Quatro contas, quatro situações.',
+      lead: 'Todas trazem cartão Multicaixa. Escolha pela forma como recebe o dinheiro.',
       online: 'Abrir conta online',
       onlineSteps: [
         'Instale a app BAI Directo.',
@@ -131,6 +132,7 @@ export const pt = {
     },
     credit: {
       title: 'Crédito',
+      heading: 'Crédito com os números à vista.',
       lead: 'Os limites e prazos são os publicados. A taxa de juro não está no site: está no preçário.',
       simulator: {
         title: 'Simulador de exemplo',
@@ -154,7 +156,7 @@ export const pt = {
     lead: 'Ecrãs desenhados por nós a partir das funções que o BAI anuncia. Role para ver um pagamento acontecer, passo a passo.',
     enter: 'Entrar no BAI Directo',
     stores: 'Descarregar a app',
-    flowTitle: 'Um pagamento, do início ao comprovativo',
+    flowTitle: 'Um pagamento, do início ao comprovativo.',
     flowLead: 'Exemplo: pagar a factura da luz por referência.',
     flowNote: 'Ecrãs desenhados para este conceito. Nomes, valores e referências são fictícios.',
     steps: [
@@ -213,6 +215,7 @@ export const pt = {
     eyebrow: 'Transferências instantâneas',
     title: 'KWiK: o dinheiro chega em segundos.',
     lead: 'O KWiK é o sistema de transferências instantâneas de Angola, operado pela EMIS. No BAI, usa-se dentro do BAI Directo.',
+    howEyebrow: 'KWiK no BAI Directo',
     how: 'Como enviar',
     steps: [
       { title: 'Abra Transferências', body: 'No BAI Directo, toque em Transferências.' },
@@ -224,6 +227,7 @@ export const pt = {
       { k: 'Qualquer banco', v: 'Ou carteira móvel' },
       { k: 'Segundos', v: 'Do envio à chegada' },
     ],
+    whoEyebrow: 'KWiK e EMIS',
     who: 'Quem faz o quê',
     whoBody: 'O BAI dá-lhe acesso ao KWiK pelo BAI Directo. A rede que liga os bancos e as carteiras é da EMIS, a Empresa Interbancária de Serviços.',
     notFound: 'Não encontrámos no site do BAI limites nem comissões específicos do KWiK. Confirme no preçário antes de enviar valores altos.',

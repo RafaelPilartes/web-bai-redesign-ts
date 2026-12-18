@@ -40,8 +40,8 @@ function Row({ icon, label, sub, tap = false }: { icon: IconName; label: string;
         <Icon name={icon} size={17} />
       </span>
       <div className="min-w-0">
-        <p className="truncate text-[13.5px] font-medium text-abyss">{label}</p>
-        {sub && <p className="truncate text-[11.5px] text-slate">{sub}</p>}
+        <p className="text-[13.5px] leading-tight font-medium text-abyss">{label}</p>
+        {sub && <p className="mt-0.5 text-[11.5px] leading-tight text-slate">{sub}</p>}
       </div>
       <span className="ml-auto text-slate" aria-hidden="true">
         ›

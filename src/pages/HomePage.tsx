@@ -50,16 +50,16 @@ function HeroStage() {
           },
         },
       })
-      tl.to('.hero-copy', { yPercent: -18, opacity: 0, duration: 0.25 }, 0.12)
+      tl.to('.hero-copy', { y: -90, opacity: 0, duration: 0.25 }, 0.12)
         .to('.hero-hint', { opacity: 0, duration: 0.08 }, 0.02)
-        .fromTo('.cards-copy', { yPercent: 14, opacity: 0, pointerEvents: 'none' }, { yPercent: 0, opacity: 1, pointerEvents: 'auto', duration: 0.22 }, 0.5)
+        .fromTo('.cards-copy', { y: 60, opacity: 0, pointerEvents: 'none' }, { y: 0, opacity: 1, pointerEvents: 'auto', duration: 0.22 }, 0.42)
         .to({}, { duration: 0.28 })
     },
     { scope: wrap, dependencies: [pinned] },
   )
 
   const heroCopy = (
-    <div className="hero-copy">
+    <div className={`hero-copy ${pinned ? 'lg:flex lg:h-full lg:flex-col lg:justify-center' : ''}`}>
       <Eyebrow tone="dark">{h.eyebrow}</Eyebrow>
       <RevealText as="h1" hero className="max-w-[13ch] text-display font-semibold tracking-[-0.045em]">
         {h.title}
@@ -79,24 +79,26 @@ function HeroStage() {
   )
 
   const cardsCopy = (
-    <div className={pinned ? 'cards-copy absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0' : 'cards-copy mt-24'}>
-      <Eyebrow tone="dark">{h.cards.eyebrow}</Eyebrow>
-      <h2 className="max-w-[16ch] text-title font-semibold tracking-[-0.035em]">{h.cards.title}</h2>
-      <p className="mt-5 hidden max-w-[46ch] text-[17px] leading-relaxed text-haze sm:block">{h.cards.lead}</p>
-      <div className="mt-7">
-        <CardPicker cards={vm.cards} selectedId={vm.selected.id} onSelect={vm.select} />
+    <div className={pinned ? 'cards-copy absolute inset-x-0 bottom-16 flex flex-col justify-end opacity-0 lg:inset-y-0 lg:justify-center' : 'cards-copy mt-24'}>
+      <div className="hidden sm:block">
+        <Eyebrow tone="dark">{h.cards.eyebrow}</Eyebrow>
       </div>
-      <p className="mt-5 text-[15px] text-white/85" aria-live="polite">
+      <h2 className="max-w-[18ch] text-[clamp(1.9rem,1rem+2.3vw,3.3rem)] leading-[1.02] font-semibold tracking-[-0.035em]">{h.cards.title}</h2>
+      <p className="mt-4 hidden max-w-[46ch] text-[16.5px] leading-relaxed text-haze xl:block">{h.cards.lead}</p>
+      <div className="mt-6">
+        <CardPicker cards={vm.cards} selectedId={vm.selected.id} onSelect={vm.select} scroll />
+      </div>
+      <p className="mt-4 max-w-[52ch] text-[14.5px] leading-snug text-white/85" aria-live="polite">
         <span className="font-medium text-white">{vm.selected.name[locale]}</span> · {vm.selected.pitch[locale]}
       </p>
-      <ButtonLink to={`${path(ROUTES.personal)}#cartoes`} variant="light" className="mt-7">
+      <ButtonLink to={`${path(ROUTES.personal)}#cartoes`} variant="light" className="mt-5 self-start">
         {h.cards.cta} <Arrow />
       </ButtonLink>
     </div>
   )
 
   return (
-    <section ref={wrap} aria-label={h.title} className="tinted grain relative" style={{ height: pinned ? '280svh' : 'auto' }}>
+    <section ref={wrap} aria-label={h.title} className="tinted grain relative text-white" style={{ height: pinned ? '280svh' : 'auto' }}>
       <div className={`${pinned ? 'sticky top-0 h-[100svh]' : ''} overflow-hidden`}>
         <div
           aria-hidden="true"
@@ -104,21 +106,21 @@ function HeroStage() {
           style={{ background: `radial-gradient(closest-side, ${vm.selected.look.accent}40, transparent 70%)`, transition: 'background 700ms ease' }}
         />
         <Container className="relative z-10 flex h-full flex-col pt-[calc(var(--strip-h)+var(--header-h))] lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center">
-          <div className="relative order-2 pb-10 lg:order-1 lg:pb-0">
+          <div className={`relative order-2 pb-10 lg:order-1 lg:pb-0 ${pinned ? 'lg:h-full' : 'lg:py-24'}`}>
             {heroCopy}
             {cardsCopy}
           </div>
-          <div className="relative order-1 h-[34svh] shrink-0 sm:h-[42svh] lg:order-2 lg:h-[78svh]">
+          <div className="relative order-1 h-[37svh] shrink-0 sm:h-[42svh] lg:order-2 lg:h-[78svh]">
             <CardStage card={vm.selected} flipRef={flipRef} fill={0.86} className="absolute inset-0" />
           </div>
         </Container>
         {pinned && (
-          <p className="hero-hint absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 text-[12.5px] text-haze sm:flex">
+          <p className="hero-hint absolute right-8 bottom-6 z-10 hidden items-center gap-2 text-[12.5px] text-haze lg:right-12 lg:flex">
             <span className="hint-dot block h-6 w-[2px] overflow-hidden rounded-full bg-white/20" aria-hidden="true" />
             {h.scrollHint}
           </p>
         )}
-        <Container className="absolute inset-x-0 bottom-0 z-10">
+        <Container className={pinned ? 'absolute inset-x-0 bottom-0 z-10' : 'relative z-10'}>
           <ConceptNote href={OFFICIAL.cards} tone="dark" />
           <div className="h-5" />
         </Container>

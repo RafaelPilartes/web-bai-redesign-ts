@@ -9,6 +9,7 @@ import { Section } from '../components/ui/Section'
 import { ACCOUNTS, CREDITS, PERSONAL_MORE } from '../constants/products'
 import { OFFICIAL } from '../constants/site'
 import { useLocale } from '../hooks/useLocale'
+import { keepTogether } from '../services/format'
 import type { Product } from '../types/product.interface'
 
 function ProductTile({ p, tone = 'light' }: { p: Product; tone?: 'light' | 'paper' }) {
@@ -17,11 +18,11 @@ function ProductTile({ p, tone = 'light' }: { p: Product; tone?: 'light' | 'pape
     <article className={`flex flex-col rounded-[28px] p-6 ring-1 ring-mist sm:p-7 ${tone === 'paper' ? 'bg-paper' : 'bg-white'}`}>
       <h3 className="text-[21px] font-semibold tracking-[-0.02em] text-navy">{p.name[locale]}</h3>
       <p className="mt-2 text-[15.5px] leading-relaxed text-slate">{p.summary[locale]}</p>
-      <dl className="mt-6 space-y-3 border-t border-mist pt-5 text-[14.5px]">
+      <dl className="mt-6 space-y-3.5 border-t border-mist pt-5">
         {p.facts.map((f) => (
-          <div key={f.label.pt} className="flex justify-between gap-4">
-            <dt className="text-slate">{f.label[locale]}</dt>
-            <dd className="text-right font-medium text-abyss">{f.value[locale]}</dd>
+          <div key={f.label.pt}>
+            <dt className="text-[13px] text-slate">{f.label[locale]}</dt>
+            <dd className="mt-0.5 text-[16px] font-medium tracking-[-0.01em] text-abyss">{keepTogether(f.value[locale])}</dd>
           </div>
         ))}
       </dl>
@@ -64,8 +65,9 @@ export function ParticularesPage() {
         <div className="mb-12 max-w-[720px]">
           <Eyebrow>{p.sub.accounts}</Eyebrow>
           <RevealText id="h-contas" className="text-title font-semibold tracking-[-0.035em] text-navy">
-            {p.accounts.lead}
+            {p.accounts.heading}
           </RevealText>
+          <p className="mt-5 max-w-[52ch] text-[18px] leading-relaxed text-slate">{p.accounts.lead}</p>
         </div>
         <RevealGroup className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {ACCOUNTS.map((a) => (
@@ -106,8 +108,9 @@ export function ParticularesPage() {
         <div className="mb-12 max-w-[760px]">
           <Eyebrow>{p.sub.credit}</Eyebrow>
           <RevealText id="h-credito" className="text-title font-semibold tracking-[-0.035em] text-navy">
-            {p.credit.lead}
+            {p.credit.heading}
           </RevealText>
+          <p className="mt-5 max-w-[56ch] text-[18px] leading-relaxed text-slate">{p.credit.lead}</p>
         </div>
         <RevealGroup className="grid gap-4 lg:grid-cols-3">
           {CREDITS.map((c) => (

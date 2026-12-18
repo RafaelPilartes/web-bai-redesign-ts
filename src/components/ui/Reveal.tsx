@@ -91,17 +91,14 @@ export function RevealGroup({ children, className = '', as: Tag = 'div', items =
       if (!el) return
       const targets = el.querySelectorAll(items)
       if (!targets.length) return
-      const vars: gsap.TweenVars = reduced
-        ? { opacity: 0, duration: 0.35, ease: 'power1.out' }
-        : { opacity: 0, y: 26, duration: 0.9, ease: 'expo.out', stagger: { each: 0.07, ease: 'power1.in' } }
-      if (hero) {
-        gsap.set(targets, { opacity: 0 })
-        return onIntroDone(() => {
-          gsap.set(targets, { opacity: 1 })
-          gsap.from(targets, { ...vars, delay: 0.25 })
-        })
-      }
-      gsap.from(targets, { ...vars, scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
+      // Explicit start and end values (fromTo + overwrite) so a re-run never captures a mid-tween state.
+      const from: gsap.TweenVars = reduced ? { opacity: 0 } : { opacity: 0, y: 26 }
+      const to: gsap.TweenVars = reduced
+        ? { opacity: 1, duration: 0.35, ease: 'power1.out', overwrite: true }
+        : { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: { each: 0.07, ease: 'power1.in' }, overwrite: true }
+      gsap.set(targets, from)
+      if (hero) return onIntroDone(() => gsap.fromTo(targets, from, { ...to, delay: 0.25 }))
+      gsap.fromTo(targets, from, { ...to, scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
     },
     { scope: ref, dependencies: [reduced] },
   )

@@ -100,7 +100,8 @@ export const en: Copy = {
     sub: { accounts: 'Accounts', cards: 'Cards', credit: 'Credit', more: 'Savings and insurance' },
     accounts: {
       title: 'Accounts',
-      lead: 'Four accounts, four situations. All come with a Multicaixa card.',
+      heading: 'Four accounts, four situations.',
+      lead: 'All come with a Multicaixa card. Pick by how your money comes in.',
       online: 'Open an account online',
       onlineSteps: [
         'Install the BAI Directo app.',
@@ -132,6 +133,7 @@ export const en: Copy = {
     },
     credit: {
       title: 'Credit',
+      heading: 'Credit with the numbers in plain sight.',
       lead: 'Limits and terms are the published ones. The interest rate is not on the website: it is in the price list.',
       simulator: {
         title: 'Example simulator',
@@ -155,7 +157,7 @@ export const en: Copy = {
     lead: 'Screens we designed from the features BAI lists. Scroll to watch a payment happen, step by step.',
     enter: 'Log in to BAI Directo',
     stores: 'Get the app',
-    flowTitle: 'One payment, from start to receipt',
+    flowTitle: 'One payment, from start to receipt.',
     flowLead: 'Example: paying the power bill by reference.',
     flowNote: 'Screens designed for this concept. Names, amounts and references are made up.',
     steps: [
@@ -214,6 +216,7 @@ export const en: Copy = {
     eyebrow: 'Instant transfers',
     title: 'KWiK: money lands in seconds.',
     lead: 'KWiK is Angola’s instant transfer system, run by EMIS. At BAI you use it inside BAI Directo.',
+    howEyebrow: 'KWiK in BAI Directo',
     how: 'How to send',
     steps: [
       { title: 'Open Transfers', body: 'In BAI Directo, tap Transfers.' },
@@ -225,6 +228,7 @@ export const en: Copy = {
       { k: 'Any bank', v: 'Or mobile wallet' },
       { k: 'Seconds', v: 'From send to arrival' },
     ],
+    whoEyebrow: 'KWiK and EMIS',
     who: 'Who does what',
     whoBody: 'BAI gives you access to KWiK through BAI Directo. The network linking banks and wallets belongs to EMIS, the interbank services company.',
     notFound: 'We did not find KWiK-specific limits or fees on BAI’s website. Check the price list before sending large amounts.',

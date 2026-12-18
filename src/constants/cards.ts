@@ -137,7 +137,7 @@ export const CARDS: Card[] = [
       { label: { pt: 'Comissões', en: 'Fees' }, value: PRICING },
     ],
     lossLine: '(+244) 222 641 849',
-    look: { from: '#0A3A8C', to: '#001A48', ink: '#A9C8FF', accent: '#00A1E0', pattern: 'dots', pageTint: '#000E23' },
+    look: { from: '#1F5FD6', to: '#00205A', ink: '#CFE0FF', accent: '#00A1E0', pattern: 'dots', pageTint: '#000E23' },
     faceLabel: 'Visa',
     source: 'https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-credito-bai-classic',
   },
