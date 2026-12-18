@@ -22,7 +22,7 @@ gsap.registerPlugin(useGSAP)
 const PORTRAITS = [
   { src: 'hero-woman', pos: 'left-[0%] top-[6%]' },
   { src: 'hero-man-phone', pos: 'right-[0%] top-[0%]' },
-  { src: 'hero-family', pos: 'left-[4%] bottom-[0%]' },
+  { src: 'hero-woman-blue', pos: 'left-[4%] bottom-[0%]' },
   { src: 'hero-man', pos: 'right-[4%] bottom-[6%]' },
 ]
 

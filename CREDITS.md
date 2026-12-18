@@ -13,13 +13,14 @@ Todas do [Unsplash](https://unsplash.com), com a [licença Unsplash](https://uns
 |---|---|---|
 | `hero-woman-*` | https://unsplash.com/photos/aXXvAqs770c | Claudio Gonçalves |
 | `hero-man-phone-*`, `directo-man-phone-*` | https://unsplash.com/photos/G_ov3T7WCZg | Francisco Venâncio (Angola) |
-| `hero-family-*` | https://unsplash.com/photos/WhsqCYQSRz4 | Alexandre Juca (Luanda) |
+| `hero-woman-blue-*` | https://unsplash.com/photos/kXmKqYOGA4Y | Christina @ wocintechchat.com M (#WOCinTech Chat) |
 | `hero-man-*` | https://unsplash.com/photos/IIo-G1rqmMM | Olhar Angolano / Francisco Venâncio (Luanda) |
 | `support-woman-*` | https://unsplash.com/photos/iKNvqz1evXI | Emmanuel Zua (Angola) |
 | `luanda-skyline-*` | https://unsplash.com/photos/P84xh3q3ccE | Shawn Clark (Luanda) |
 | `luanda-street-*` | https://unsplash.com/photos/1C88rLU4nkI | Ruben Cabango (Luanda) |
 | `luanda-marginal-*` | https://unsplash.com/photos/bAaSDWmjC7Y | Shawn Clark (Luanda) |
-| `family-beach-*` | https://unsplash.com/photos/h1_nZ_t8-ag | Alexandre Juca (Luanda) |
+
+Regra: **não usamos fotos de menores identificáveis**. As fotos `hero-family` (mãe com três crianças) e `family-beach` (família com crianças, ao longe) foram retiradas a 18-12-2026. A primeira foi trocada no hero por um retrato de uma adulta, com o mesmo tratamento. Todas as fotos que restam mostram só adultos ou a cidade.
 
 ## Bandeiras
 
