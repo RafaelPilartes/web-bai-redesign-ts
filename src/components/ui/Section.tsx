@@ -35,7 +35,7 @@ export function Section({ id, tone = 'light', source, children, className = '', 
           </Container>
         </>
       ) : (
-        <Container className="relative z-10 py-24 sm:py-32">
+        <Container className="relative z-10 pt-16 pb-9 sm:pt-20 sm:pb-11">
           {children}
           <ConceptNote href={source} tone={dark ? 'dark' : 'light'} />
         </Container>

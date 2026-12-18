@@ -25,7 +25,7 @@ export function PageHero({ eyebrow, title, lead, source, actions, visual, skelet
         className="pointer-events-none absolute -top-1/3 right-[-10%] size-[70vmax] rounded-full opacity-60 blur-3xl"
         style={{ background: 'radial-gradient(closest-side, rgb(0 161 224 / 0.28), transparent)' }}
       />
-      <Container className="relative z-10 grid min-h-[62svh] items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_1fr]">
+      <Container className="relative z-10 grid items-center lg:min-h-[56svh] gap-12 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <Eyebrow tone="dark">{eyebrow}</Eyebrow>
           {skeleton && (
