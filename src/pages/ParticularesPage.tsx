@@ -5,6 +5,7 @@ import { Arrow, ConceptAction } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { CreditSimulator } from '../components/ui/CreditSimulator'
 import { RevealGroup, RevealText } from '../components/ui/Reveal'
+import { ProductGroupCard } from '../components/ui/ProductGroupCard'
 import { Section } from '../components/ui/Section'
 import { ACCOUNTS, CREDITS, PERSONAL_MORE } from '../constants/products'
 import { OFFICIAL } from '../constants/site'
@@ -34,7 +35,7 @@ function ProductTile({ p, tone = 'light' }: { p: Product; tone?: 'light' | 'pape
 }
 
 export function ParticularesPage() {
-  const { copy, locale } = useLocale()
+  const { copy } = useLocale()
   const p = copy.personal
   const sub = [
     { id: 'contas', label: p.sub.accounts },
@@ -93,16 +94,7 @@ export function ParticularesPage() {
         </div>
       </Section>
 
-      <Section id="cartoes" tone="navy" source={OFFICIAL.cards} labelledBy="h-cartoes">
-        <div className="mb-12 max-w-[720px]">
-          <Eyebrow tone="dark">{p.sub.cards}</Eyebrow>
-          <RevealText id="h-cartoes" className="text-title font-semibold tracking-[-0.035em]">
-            {copy.home.cards.title}
-          </RevealText>
-          <p className="mt-5 text-[17px] leading-relaxed text-haze">{p.cards.lead}</p>
-        </div>
-        <CardExplorer />
-      </Section>
+      <CardExplorer />
 
       <Section id="credito" tone="paper" source={OFFICIAL.credit} labelledBy="h-credito">
         <div className="mb-12 max-w-[760px]">
@@ -132,21 +124,7 @@ export function ParticularesPage() {
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           {PERSONAL_MORE.map((g) => (
-            <div key={g.id} className="rounded-[28px] bg-paper p-6 sm:p-7">
-              <h3 className="text-[18px] font-semibold text-navy">{g.title[locale]}</h3>
-              <ul className="mt-4 divide-y divide-mist">
-                {g.items.map((i) => (
-                  <li key={i.source}>
-                    <a href={i.source} target="_blank" rel="noreferrer noopener" className="group flex items-center justify-between py-3 text-[15.5px] text-abyss">
-                      {i.name[locale]}
-                      <span className="text-sky-ink transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ProductGroupCard key={g.id} group={g} headingLevel="h3" />
           ))}
         </div>
       </Section>

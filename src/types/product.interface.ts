@@ -16,5 +16,6 @@ export interface Product {
 export interface ProductGroup {
   id: string
   title: Localized
-  items: { name: Localized; source: string }[]
+  /** `note`: one plain line rewritten from the official page, when it says something concrete. */
+  items: { name: Localized; source: string; note?: Localized }[]
 }
