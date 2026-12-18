@@ -74,11 +74,15 @@ Tipografia: **Rubik** variável, a mesma do site oficial, com títulos em caixa 
 
 ## Destaques
 
+- **Hero com pessoas e produto.**
+  - Quatro retratos com o mesmo tratamento, o telemóvel inclinado a correr a transferência KWiK e o cartão 3D a seguir o rato.
+  - Luz de fundo em azul da marca. Funciona a 390 px.
 - **Cartão 3D.**
   - Um ambiente de luz roda com o rato, por isso os reflexos deslizam pelo verniz.
-  - No início, o cartão dá uma volta completa com o scroll.
-  - Ao trocar de cartão, roda sobre si mesmo e a arte muda quando está de perfil.
-  - A cor das secções escuras acompanha o cartão escolhido.
+  - Na vitrine dos cartões, o cartão vira com o scroll. Ao trocar de cartão, roda sobre si mesmo e os detalhes entram pelo lado dele.
+  - **A cor do cartão escolhido só muda a secção onde o cartão está** (início e Particulares). Não há tema global. O resto do site usa só os azuis da marca e neutros.
+- **Divisor débito/crédito.** Arrasta-se (ou usam-se as setas). É um `role=slider` com `aria-valuetext` e dá uma varredura de aviso da primeira vez que aparece.
+- **Faixas laterais.** Serviços antes da vitrine, e câmbio com bandeiras antes das taxas. Andam com o scroll.
 - **Abertura.**
   - Aparece em cada carregamento completo da página, incluindo ao recarregar. Nas navegações internas não aparece, porque vive no layout, que se mantém montado.
   - "BAI" desenha-se em contorno, preenche-se e o ponto cai no lugar.
@@ -86,21 +90,40 @@ Tipografia: **Rubik** variável, a mesma do site oficial, com títulos em caixa 
   - Tem botão "Saltar".
 - **BAI Directo.**
   - Telemóvel genérico em CSS: proporção 19,5:9, aro metálico, ilha com lente, botões laterais, reflexo no vidro e sombra em camadas.
-  - Seis ecrãs em HTML/SVG, desenhados a 300 px e escalados como maquete, sem imagens: barra de estado, navegação, separadores, teclado numérico e dados de exemplo.
-  - O pagamento avança passo a passo com o scroll (pin) e o próximo toque é marcado com um anel.
-- **Ilustrações próprias.**
-  - KWiK: envio → EMIS → banco ou carteira, com cronómetro.
-  - Burla por SMS: os sinais são sublinhados um a um.
-  - Gráfico de câmbio de exemplo.
+  - Sete ecrãs em HTML/SVG para uma transferência KWiK. Seguem a estrutura da app real (faixa azul, folha branca, anel de passos):
+    1. início;
+    2. tipo de transferência;
+    3. beneficiário;
+    4. valor escrito no teclado;
+    5. revisão;
+    6. folha de biometria;
+    7. sucesso com visto animado.
+  - Transições push nativas: o novo ecrã entra por cima e o anterior recua e escurece.
+- **Câmbio.** Bandeiras flag-icons (MIT) e conversor indicativo:
+  - de estrangeira para kwanza usa a taxa de compra; de kwanza para estrangeira usa a de venda;
+  - a troca de moedas é animada;
+  - tem gráfico de exemplo por moeda, com separadores.
+- **Ilustrações próprias animadas** (só tocam quando estão no ecrã):
+  - a transferência a voar entre dois telemóveis;
+  - a rede Multicaixa e ATM com levantamento sem cartão;
+  - o cadeado;
+  - a cena das empresas;
+  - a burla por SMS.
+- **Fotografias.** Unsplash, todas com o mesmo tratamento de cor e grão. Ver `CREDITS.md`. Nenhuma é do site do BAI.
+- **Cabeçalho.**
+  - Em desktop mostra Particulares, Empresas, BAI Directo, Câmbio e Apoio. Os links que não cabem vão para "Mais" (priority+).
+  - Os submenus têm pré-visualização e o link activo fica marcado.
+  - No telemóvel há o menu completo.
 - **Versão leve.**
   - Entra com `saveData`, 2G, pouca memória ou poucos núcleos, sem WebGL, com `?lite` ou com o interruptor no rodapé.
   - O cartão passa a CSS 3D com a mesma arte e o three.js não é descarregado.
 - **`prefers-reduced-motion`.**
   - Sem Lenis, pins nem rotações.
-  - Os reveals passam a fades curtos e o fluxo de pagamento ganha botões.
+  - Os reveals passam a fades curtos e o fluxo da app ganha botões.
 
 ## Fase 1 (feito)
 
-- **Feito:** auditoria, início, particulares (contas, cartões com comparador e cartão 3D, crédito com simulador de exemplo), BAI Directo, transferências instantâneas (KWiK) e abertura.
-- **Em esqueleto, com estrutura e factos reais:** empresas, câmbio, segurança, apoio e termos.
+- **Feito:** auditoria, início, particulares (com poupança descrita) (contas, cartões com comparador e cartão 3D, crédito com simulador de exemplo), BAI Directo, transferências instantâneas (KWiK) e abertura.
+- **Também com conteúdo:** empresas, câmbio (conversor), segurança (glossário, biometria) e apoio (canais e prazos de reclamação).
+- **Em esqueleto, com estrutura e factos reais:** termos.
 - **Capturas e vídeo:** `captures/phase-1/` (`node scripts/capture.mjs`, `node scripts/record-tour.mjs`).
