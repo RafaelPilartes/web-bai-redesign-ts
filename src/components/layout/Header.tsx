@@ -41,10 +41,10 @@ export function Header() {
       style={{ top: 'var(--strip-h)' }}
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-5 text-white sm:px-8 lg:px-12">
-        <Link to={path(ROUTES.home)} viewTransition className="press -ml-1 rounded-md px-1 text-[26px]" aria-label="BAI, início">
+        <Link to={path(ROUTES.home)} viewTransition className="press -ml-1 rounded-md px-1 text-[26px]" aria-label={copy.nav.homeLabel}>
           <Wordmark />
         </Link>
-        <nav aria-label="Principal" className="hidden flex-1 xl:block">
+        <nav aria-label={copy.nav.main} className="hidden flex-1 xl:block">
           <ul className="flex items-center gap-1">
             {links.map((l) => (
               <li key={l.to}>
@@ -94,7 +94,9 @@ export function Header() {
         aria-label={copy.common.menu}
         className="menu-sheet m-0 h-dvh max-h-none w-full max-w-none bg-abyss p-0 text-white"
       >
-        <div className="flex h-full flex-col px-6 pb-10" style={{ paddingTop: 'calc(var(--strip-h) + 12px)' }}>
+        {/* The dialog sits in the top layer, above the fixed strip: repeat the disclaimer here. */}
+        <p className="bg-amber px-4 py-[7px] text-center text-[12px] leading-[1.35] font-medium text-abyss">{copy.common.strip}</p>
+        <div className="flex h-[calc(100%-var(--strip-h))] flex-col px-6 pt-3 pb-10">
           <div className="flex h-14 items-center justify-between">
             <Wordmark className="text-[26px]" />
             <button
@@ -108,9 +110,9 @@ export function Header() {
               </svg>
             </button>
           </div>
-          <nav aria-label="Principal" className="mt-8 flex-1 overflow-y-auto">
+          <nav aria-label={copy.nav.main} className="mt-8 flex-1 overflow-y-auto">
             <ul className="menu-list flex flex-col">
-              {[{ to: ROUTES.home, label: 'Início' }, ...links, { to: ROUTES.terms, label: copy.nav.terms }].map((l) => (
+              {[{ to: ROUTES.home, label: copy.nav.home }, ...links, { to: ROUTES.terms, label: copy.nav.terms }].map((l) => (
                 <li key={l.to} className="border-b border-white/10">
                   <NavLink
                     to={path(l.to)}

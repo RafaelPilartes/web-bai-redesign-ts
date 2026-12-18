@@ -28,6 +28,9 @@ export const en: Copy = {
     loading: 'Getting ready',
   },
   nav: {
+    home: 'Home',
+    homeLabel: 'BAI, home',
+    main: 'Main',
     personal: 'Personal',
     business: 'Business',
     directo: 'BAI Directo',

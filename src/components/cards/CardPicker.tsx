@@ -17,11 +17,11 @@ export function CardPicker({
   /** One swipeable row on phones instead of wrapping. */
   scroll?: boolean
 }) {
-  const { locale } = useLocale()
+  const { locale, copy } = useLocale()
   return (
     <ul
       className={`flex gap-1.5 ${scroll ? '-mx-5 flex-nowrap overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0' : 'flex-wrap'}`}
-      aria-label="Cartões"
+      aria-label={copy.personal.cards.title}
     >
       {cards.map((c) => {
         const on = c.id === selectedId

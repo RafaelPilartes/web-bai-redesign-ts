@@ -27,6 +27,9 @@ export const pt = {
     loading: 'A preparar',
   },
   nav: {
+    home: 'Início',
+    homeLabel: 'BAI, início',
+    main: 'Principal',
     personal: 'Particulares',
     business: 'Empresas',
     directo: 'BAI Directo',

@@ -111,7 +111,7 @@ export function CardExplorer() {
             ))}
           </fieldset>
           <p className="mt-4 text-[13.5px] text-haze">{c.pickHint}</p>
-          <ul ref={listRef} className="mt-6 grid gap-3">
+          <ul ref={listRef} className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3">
             {vm.visible.map((card) => {
               const on = card.id === s.id
               const comparing = vm.compareIds.includes(card.id)
