@@ -55,16 +55,21 @@ export function HeroPeople() {
 
   useGSAP(
     () => {
-      if (reduced) return
-      gsap.set(['.hp-tile', '.hp-phone', '.hp-card', '.hp-chip'], { autoAlpha: 0 })
+      const el = root.current
+      if (reduced || !el) return
+      // Elements, not selector strings: the timeline is built after the intro, outside this
+      // context, where scoped selectors no longer resolve.
+      const all = (sel: string) => Array.from(el.querySelectorAll<HTMLElement>(sel))
+      const [glow, tiles, phone, card, chips] = ['.hp-glow', '.hp-tile', '.hp-phone', '.hp-card', '.hp-chip'].map(all)
+      gsap.set([...tiles, ...phone, ...card, ...chips], { autoAlpha: 0 })
       return onIntroDone(() => {
         gsap
           .timeline({ defaults: { ease: 'expo.out' } })
-          .fromTo('.hp-glow', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6 }, 0)
-          .fromTo('.hp-tile', { autoAlpha: 0, y: 40, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, stagger: 0.08 }, 0.1)
-          .fromTo('.hp-phone', { autoAlpha: 0, y: 90, rotate: -14 }, { autoAlpha: 1, y: 0, rotate: -7, duration: 1.3 }, 0.3)
-          .fromTo('.hp-card', { autoAlpha: 0, x: 80, y: 30 }, { autoAlpha: 1, x: 0, y: 0, duration: 1.2 }, 0.55)
-          .fromTo('.hp-chip', { autoAlpha: 0, y: 14, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(2)' }, 0.95)
+          .fromTo(glow, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6 }, 0)
+          .fromTo(tiles, { autoAlpha: 0, y: 40, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, stagger: 0.08 }, 0.1)
+          .fromTo(phone, { autoAlpha: 0, y: 90, rotate: -14 }, { autoAlpha: 1, y: 0, rotate: -7, duration: 1.3 }, 0.3)
+          .fromTo(card, { autoAlpha: 0, x: 80, y: 30 }, { autoAlpha: 1, x: 0, y: 0, duration: 1.2 }, 0.55)
+          .fromTo(chips, { autoAlpha: 0, y: 14, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(2)' }, 0.95)
       })
     },
     { scope: root, dependencies: [reduced] },
@@ -77,13 +82,13 @@ export function HeroPeople() {
         <div className="absolute bottom-[-30%] left-[-20%] size-[70vmax] rounded-full bg-[radial-gradient(closest-side,rgb(11_63_148/0.45),transparent_70%)]" />
       </div>
 
-      <Container className="relative z-10 grid grid-cols-[minmax(0,1fr)] gap-10 pt-[calc(var(--strip-h)+var(--header-h)+40px)] pb-8 lg:min-h-[100svh] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-6 lg:pb-14">
+      <Container className="relative z-10 grid grid-cols-[minmax(0,1fr)] gap-8 pt-[calc(var(--strip-h)+var(--header-h)+28px)] sm:gap-10 sm:pt-[calc(var(--strip-h)+var(--header-h)+40px)] pb-8 lg:min-h-[100svh] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-6 lg:pb-14">
         <div className="relative z-10">
           <p className="flex items-center gap-2 text-[13px] font-medium tracking-[0.04em] text-haze">
             <span className="size-1.5 rounded-full bg-sky" aria-hidden="true" />
             {h.eyebrow}
           </p>
-          <RevealText as="h1" hero id="hero-title" className="mt-5 max-w-[14ch] text-[clamp(2.5rem,1.3rem+4vw,4.6rem)] leading-[0.98] font-semibold tracking-[-0.045em]">
+          <RevealText as="h1" hero id="hero-title" className="mt-5 max-w-[14ch] text-[clamp(2.1rem,1.15rem+2.6vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.045em]">
             {h.titleLead} <span className="text-sky">{h.titleAccent}</span>
           </RevealText>
           <RevealGroup hero>
@@ -96,7 +101,7 @@ export function HeroPeople() {
                 {h.ctaSecondary}
               </ButtonLink>
             </div>
-            <dl className="mt-12 grid max-w-[520px] grid-cols-3 gap-4 border-t border-white/12 pt-6">
+            <dl className="mt-12 hidden max-w-[520px] grid-cols-3 gap-4 border-t border-white/12 pt-6 sm:grid">
               {h.stats.map((s) => (
                 <div key={s.k}>
                   <dt className="sr-only">{s.v}</dt>
