@@ -24,4 +24,24 @@ Regra: **não usamos fotos de menores identificáveis**. As fotos `hero-family` 
 
 ## Bandeiras
 
-[flag-icons](https://github.com/lipis/flag-icons), licença MIT, em SVG.
+[flag-icons](https://github.com/lipis/flag-icons), licença MIT, em SVG (USD, EUR, GBP, ZAR, CNY, CHF, AOA).
+
+## Bibliotecas
+
+| Biblioteca | Licença |
+|---|---|
+| React, React DOM | MIT |
+| React Router | MIT |
+| three.js | MIT |
+| @react-three/fiber, @react-three/drei | MIT |
+| GSAP, @gsap/react (ScrollTrigger, Flip, SplitText) | GSAP Standard "no charge" licence, https://gsap.com/standard-license |
+| Lenis | MIT |
+| Tailwind CSS | MIT |
+| Vite | MIT |
+| @fontsource-variable/rubik (Rubik) | SIL Open Font License 1.1 |
+| flag-icons | MIT |
+| oxlint, TypeScript, playwright-core (desenvolvimento) | MIT, Apache-2.0, Apache-2.0 |
+
+## Marcas
+
+"BAI", "Banco Angolano de Investimentos", "BAI Directo", os nomes dos cartões e produtos, "Multicaixa", "EMIS", "KWiK", "Visa", "Mastercard" e "TAAG" pertencem aos respectivos donos. Este é um conceito não oficial, sem ligação ao Banco BAI. O repositório não contém o logótipo do BAI, fotografias do site do BAI nem a arte dos cartões oficiais: o nome está escrito na fonte do projecto e os cartões foram desenhados de raiz, só com as cores confirmadas nas páginas oficiais (fontes em `docs/bai-audit.md`, secção 5.1). As imagens oficiais consultadas para tirar as cores ficaram fora do repositório.

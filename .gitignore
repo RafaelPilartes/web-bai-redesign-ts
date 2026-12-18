@@ -5,3 +5,4 @@ dist
 .vscode/*
 captures/**/*.webm
 captures/**/*.mp4
+captures/

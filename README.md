@@ -1,129 +1,163 @@
-# BAI — conceito não oficial de redesenho
+# BAI: unofficial redesign concept
 
-Projecto do **UI Lab**. Mostra o que alguém de UI/UX faria com o site público do Banco BAI (Angola). É só interface, sem backend.
+> **This is an unofficial redesign concept made by Rafael Pilartes as a UI exercise. It has no connection to, and is not endorsed by, Banco Angolano de Investimentos (Banco BAI).** "BAI", "BAI Directo", "Multicaixa", "KWiK", the card names and every other brand or product name belong to their respective owners. Nothing here is a real banking service: there is no login, no form that collects account, card or personal data, and every "real" action opens a notice pointing to the official site, [bancobai.ao](https://www.bancobai.ao).
 
-> **Conceito não oficial de redesenho, feito por Rafael Pilartes. Sem ligação ao Banco BAI.**
-> Esta faixa está fixa no topo de todas as páginas.
+Live concept: **https://bai-concept-rafaelpilartes.vercel.app** · noindex, nofollow
 
-A base de tudo é a auditoria: [`docs/bai-audit.md`](docs/bai-audit.md). Tem o mapa do site, os produtos reais, os problemas de UX e a marca, com o link da fonte em cada facto (consulta de 18-12-2026).
+![Home hero, desktop](docs/screenshots/desktop-home-hero.jpg)
 
-## Regras que o conceito cumpre
+| | |
+|---|---|
+| ![Cards showcase](docs/screenshots/desktop-home-cards.jpg) | ![Debit vs credit divider](docs/screenshots/desktop-home-divider.jpg) |
+| ![BAI Directo flow](docs/screenshots/desktop-bai-directo.jpg) | ![Exchange with converter](docs/screenshots/desktop-cambio.jpg) |
+| ![KWiK scene](docs/screenshots/desktop-home-kwik.jpg) | ![Security](docs/screenshots/desktop-seguranca.jpg) |
 
-- **Faixa fixa e nota por secção.** A faixa de conceito aparece em todas as páginas, incluindo dentro do menu móvel. Cada secção de conteúdo termina com `[Conceito não oficial · informação de bancobai.ao, consultada em 18-12-2026 · ver página oficial]`, que liga à página oficial dessa secção.
-- **Nenhuma recolha de dados.** Não há login nem campos de cartão, conta, PIN, telefone ou dados pessoais. Os ecrãs da app são desenhos e não têm `<input>`. O simulador só usa sliders de montante, prazo e taxa de exemplo.
-- **Acções reais vão para o modal.** Abrir conta, entrar, pedir cartão e descarregar a app abrem um modal (`<dialog>`) que explica que isto é um conceito e liga ao site oficial.
-- **Fora dos motores de busca.** O `index.html` tem `meta robots noindex,nofollow` e o `public/robots.txt` tem `Disallow: /`.
-- **Sem logótipo oficial.** "BAI" está escrito em Rubik, com um ponto ciano.
-- **Cartões com as cores reais.** Os cartões são desenhados em canvas por nós. As cores foram medidas na imagem oficial de cada página de cartão e o acabamento acompanha o do real (brilhante, mate, metalizado ou nacarado). A cor que a página assume é o tom mais escuro de cada cartão. As fontes estão em `docs/bai-audit.md` §5.1 e em `look.sourceImage` (`src/constants/cards.ts`). A arte não é copiada.
-- **Factos do BAI, texto nosso.** Montantes, prazos e limites são os publicados, reescritos em linguagem mais clara. O que não estava publicado, como taxas de juro, comissões, limites do KWiK e histórico do câmbio, aparece como **exemplo** marcado ou com a indicação "não encontrado".
-- **Termos e políticas.** Cada documento tem índice, resumo em linguagem simples e pontos-chave, com link para o PDF oficial. O texto legal não é reproduzido.
+<p>
+  <img src="docs/screenshots/mobile-home-hero.jpg" width="190" alt="Home hero at 390 px">
+  <img src="docs/screenshots/mobile-home-cards.jpg" width="190" alt="Cards at 390 px">
+  <img src="docs/screenshots/mobile-bai-directo.jpg" width="190" alt="BAI Directo at 390 px">
+  <img src="docs/screenshots/mobile-cambio.jpg" width="190" alt="Exchange at 390 px">
+</p>
+
+All screenshots are real page loads, taken after the opening sequence and the entrance animations (`node scripts/screenshots.mjs`).
+
+## What it is
+
+A redesign of the public website of an Angolan bank, interface only, in Portuguese (pt-AO) with an English version under `/en`. Every product fact, number and rate comes from bancobai.ao as consulted on 18-12-2026, rewritten in plainer language. Each section ends with a note linking to the official page it came from. Where the official site publishes nothing (KWiK limits, rate history), the concept says so instead of inventing it.
+
+Highlights:
+
+- **People-and-product hero.** Four graded portraits, a tilted phone that plays a KWiK transfer on its own, and a 3D card that follows the pointer, backlit in brand blue.
+- **3D card (three.js / React Three Fiber).** Light formers rotate with the pointer so reflections slide over the finish. The card flips on scroll and spins when you pick another one. The seven card designs are painted on canvas using the real cards' colours (sources in the audit); none uses BAI artwork.
+- **Card colour scoped to its section.** Picking a card tints only the section the card is in. The rest of the site stays in brand blues and neutrals.
+- **BAI Directo, redesigned.** Seven HTML/SVG screens of one KWiK transfer, with native push transitions, following the real app's structure:
+  1. home;
+  2. transfer type;
+  3. payee;
+  4. amount typed on the keypad;
+  5. review;
+  6. biometric sheet;
+  7. animated success.
+- **Debit vs credit divider.** A draggable split (ARIA slider, keyboard support).
+- **Exchange.** Real published rates with flags and an example trend chart, clearly labelled as example data. The indicative converter uses the buy rate for foreign to kwanza and the sell rate for kwanza to foreign, with an animated swap.
+- **Own animated illustrations:**
+  - a transfer flying between two phones;
+  - the Multicaixa/ATM network with cardless withdrawal;
+  - a padlock;
+  - a small-business scene;
+  - a scam SMS dissected.
+- **Header with priority+ navigation**, submenus with previews, an active state and a full menu on mobile.
+- **Opening sequence** on every full page load (not on in-app navigation), with real progress (font, 3D chunk, `load` event) and a skip button.
+- **Lite mode and reduced motion.** Weak devices (`saveData`, 2G, low memory, no WebGL) or `?lite` get a CSS 3D card and never download three.js. `prefers-reduced-motion` removes smooth scroll, pins and spins.
 
 ## Stack
 
-- Vite 8, React 19, TypeScript 7 e Tailwind 4
-- three, @react-three/fiber e drei: cartão 3D
-- GSAP com ScrollTrigger, Flip e SplitText, mais `@gsap/react`
-- Lenis: scroll suave, ligado ao ticker do GSAP
-- react-router 8 (data router): rotas `pt` em `/` e `en` em `/en/…`
-- playwright-core, só para os scripts de captura
+| | |
+|---|---|
+| Build | Vite 8, TypeScript 7 |
+| UI | React 19, React Router 8, Tailwind CSS 4 |
+| 3D | three.js, @react-three/fiber, @react-three/drei (lazy chunk) |
+| Motion | GSAP 3 (ScrollTrigger, Flip, SplitText), Lenis, View Transitions |
+| Type | Rubik Variable (same family as the official site) |
+| Flags | flag-icons (SVG) |
+| Tooling | oxlint, playwright-core (screenshots) |
 
+## Run it locally
 
-## Correr
+Requires Node 22+ (developed on Node 24).
 
 ```bash
 npm install
-npm run dev        # http://127.0.0.1:5194 (5179 e 5186 pertencem aos outros projectos)
-npm run build      # tsc -b + vite build
-npm run lint       # oxlint (inclui jsx-a11y)
-npm run preview    # http://127.0.0.1:5195
+npm run dev        # http://localhost:5194
+npm run build      # typecheck + production build into dist/
+npm run preview    # serve dist/ on http://localhost:5195
+npm run lint
 ```
 
-Parâmetros de URL úteis:
-- `?lite` / `?full`: força a versão leve ou a completa.
-- `?nointro`: salta a abertura.
+Useful query flags: `?nointro` skips the opening, `?lite` forces lite mode.
 
-## Estrutura
+Screenshots (with `npm run preview` running and Chrome installed): `node scripts/screenshots.mjs`.
+
+## Folder structure
 
 ```
 src/
-├── components/   layout, ui, cards, directo, illustrations, intro
-├── constants/    dados do BAI (cartões, produtos, câmbio), URLs oficiais, copy pt/en
-├── hooks/        contexts, locale, tier, modal, media queries, Lenis
-├── services/     detecção do tier, formatação, crédito, câmbio, armazenamento
-├── types/        *.interface.ts e *.type.ts, separados
-├── viewmodels/   estado de cada ecrã (cartões, simulador, pagamento, abertura)
-├── pages/        uma por rota
-└── scene/        cena WebGL do cartão e pintura do cartão em canvas
+  components/   UI by area: cards, directo (phone + app screens), exchange, home,
+                illustrations, intro, layout (header, footer, strip, modal), ui
+  constants/    content and data: cards, products, rates, routes, official links,
+                copy/pt.ts and copy/en.ts (all interface text)
+  hooks/        contexts, locale, media queries, device tier
+  pages/        one file per route
+  scene/        three.js card scene and the canvas card painter
+  services/     pure logic: formatting, exchange conversion, intro gate, preload
+  types/        types and interfaces, in separate files
+  viewmodels/   state for pages and widgets (cards, converter, flow, intro)
+  styles/       Tailwind theme tokens and global CSS
+public/         photos (graded WebP), favicon, robots.txt
+docs/           audit, architecture, ADRs, screenshots
+scripts/        screenshot and capture scripts
 ```
 
-O código está em inglês. O texto da interface está em português de Angola, em `constants/copy/pt.ts`, com o inglês em `en.ts`. O tipo `Copy` obriga as duas línguas a ter as mesmas chaves.
+More in [docs/architecture.md](docs/architecture.md) and the [ADRs](docs/adr/).
 
-## Marca
+## Main decisions
 
-| Token | Hex | Origem |
-|---|---|---|
-| `abyss` | `#000E23` | fundo escuro do site (`#000e23`) |
-| `night` | `#001A48` | gradientes do site |
-| `navy` | `#002D74` | azul principal do BAI |
-| `sky` | `#00A1E0` | ciano do BAI, para acção e foco em fundo escuro |
-| `sky-ink` | `#0070A6` | ciano escurecido para texto em branco (AA) |
-| `haze` | `#A7B8D6` | secundário em fundo escuro, a partir de `#99ABC7` |
-| `amber` | `#FFB547` | só para avisos de conceito e de exemplo |
+- **Two doors instead of eight segments.** Personal and Business, with shared services (BAI Directo, transfers, exchange, security, help) outside the segments. ([ADR 0002](docs/adr/0002-information-architecture.md))
+- **Facts only from the official site, rewritten, with the source under every section.** Missing facts are stated as missing. ([ADR 0003](docs/adr/0003-content-and-sources.md))
+- **No login and no personal-data fields.** Real actions open a concept notice with a link to the official site. ([ADR 0004](docs/adr/0004-no-real-banking.md))
+- **3D as progressive enhancement.** A lazy WebGL chunk on capable devices, a CSS card everywhere else. ([ADR 0005](docs/adr/0005-3d-and-lite-mode.md))
+- **Card colour scoped to the card section**, no global theme. ([ADR 0006](docs/adr/0006-scoped-card-colour.md))
+- **Not indexed.** `noindex, nofollow` in a meta tag, in `robots.txt` and as an `X-Robots-Tag` header. ([ADR 0004](docs/adr/0004-no-real-banking.md))
 
-Tipografia: **Rubik** variável, a mesma do site oficial, com títulos em caixa normal (o site oficial usa maiúsculas) e `tabular-nums` nos valores.
+## Audit summary
 
-## Destaques
+The full audit, in Portuguese, is in [docs/bai-audit.md](docs/bai-audit.md). Main problems found on the current site (18-12-2026), and what the concept does about them:
 
-- **Hero com pessoas e produto.**
-  - Quatro retratos com o mesmo tratamento, o telemóvel inclinado a correr a transferência KWiK e o cartão 3D a seguir o rato.
-  - Luz de fundo em azul da marca. Funciona a 390 px.
-- **Cartão 3D.**
-  - Um ambiente de luz roda com o rato, por isso os reflexos deslizam pelo verniz.
-  - Na vitrine dos cartões, o cartão vira com o scroll. Ao trocar de cartão, roda sobre si mesmo e os detalhes entram pelo lado dele.
-  - **A cor do cartão escolhido só muda a secção onde o cartão está** (início e Particulares). Não há tema global. O resto do site usa só os azuis da marca e neutros.
-- **Divisor débito/crédito.** Arrasta-se (ou usam-se as setas). É um `role=slider` com `aria-valuetext` e dá uma varredura de aviso da primeira vez que aparece.
-- **Faixas laterais.** Serviços antes da vitrine, e câmbio com bandeiras antes das taxas. Andam com o scroll.
-- **Abertura.**
-  - Aparece em cada carregamento completo da página, incluindo ao recarregar. Nas navegações internas não aparece, porque vive no layout, que se mantém montado.
-  - "BAI" desenha-se em contorno, preenche-se e o ponto cai no lugar.
-  - O progresso por baixo é real: fonte, chunk 3D e evento `load`.
-  - Tem botão "Saltar".
-- **BAI Directo.**
-  - Telemóvel genérico em CSS: proporção 19,5:9, aro metálico, ilha com lente, botões laterais, reflexo no vidro e sombra em camadas.
-  - Sete ecrãs em HTML/SVG para uma transferência KWiK. Seguem a estrutura da app real (faixa azul, folha branca, anel de passos):
-    1. início;
-    2. tipo de transferência;
-    3. beneficiário;
-    4. valor escrito no teclado;
-    5. revisão;
-    6. folha de biometria;
-    7. sucesso com visto animado.
-  - Transições push nativas: o novo ecrã entra por cima e o anterior recua e escurece.
-- **Câmbio.** Bandeiras flag-icons (MIT) e conversor indicativo:
-  - de estrangeira para kwanza usa a taxa de compra; de kwanza para estrangeira usa a de venda;
-  - a troca de moedas é animada;
-  - tem gráfico de exemplo por moeda, com separadores.
-- **Ilustrações próprias animadas** (só tocam quando estão no ecrã):
-  - a transferência a voar entre dois telemóveis;
-  - a rede Multicaixa e ATM com levantamento sem cartão;
-  - o cadeado;
-  - a cena das empresas;
-  - a burla por SMS.
-- **Fotografias.** Unsplash, todas com o mesmo tratamento de cor e grão. Ver `CREDITS.md`. Nenhuma é do site do BAI.
-- **Cabeçalho.**
-  - Em desktop mostra Particulares, Empresas, BAI Directo, Câmbio e Apoio. Os links que não cabem vão para "Mais" (priority+).
-  - Os submenus têm pré-visualização e o link activo fica marcado.
-  - No telemóvel há o menu completo.
-- **Versão leve.**
-  - Entra com `saveData`, 2G, pouca memória ou poucos núcleos, sem WebGL, com `?lite` ou com o interruptor no rodapé.
-  - O cartão passa a CSS 3D com a mesma arte e o three.js não é descarregado.
-- **`prefers-reduced-motion`.**
-  - Sem Lenis, pins nem rotações.
-  - Os reveals passam a fades curtos e o fluxo da app ganha botões.
+| Current site | In the concept |
+|---|---|
+| Eight segments in the top bar repeat the same catalogue; KWiK alone appears in four | Two doors plus shared services |
+| The home hero is an 8-slide carousel that opens with "Price list" and two press notices | One message, with people, the app and the card |
+| Card categories mix types with products ("kamba", "cartões"); the comparator compares empty fields | Filter by debit / credit / prepaid; a comparator with what BAI actually publishes |
+| The KWiK page redirects to an external site under maintenance; the transfers FAQ only covers a foreign-exchange levy | A transfers page that explains KWiK step by step, with its own animation |
+| The Kamba FAQ contains internal instructions for staff | Questions rewritten from the customer's side |
+| Lost-card numbers differ between pages; prices nearly always point to a PDF | Each card shows its own line; missing prices are said to be missing |
+| Terms mention Internet Explorer, Netscape and SSL 3.0, and give the phone code +224 instead of +244 | Plain-language summary per document, with a link to the official PDF |
+| Cookie banner and chat widget overlap; nine `<h1>` on the home page; no skip link | One `<h1>` per page, landmarks, a skip link, nothing fixed except the concept strip |
+| Around 4.7 MB of JavaScript per page; the security page weighs 28.9 MB and takes 26.7 s to load | No third-party widgets; the 3D chunk loads separately, and only on capable devices |
 
-## Fase 1 (feito)
+## Rules this concept follows
 
-- **Feito:** auditoria, início, particulares (com poupança descrita) (contas, cartões com comparador e cartão 3D, crédito com simulador de exemplo), BAI Directo, transferências instantâneas (KWiK) e abertura.
-- **Também com conteúdo:** empresas, câmbio (conversor), segurança (glossário, biometria) e apoio (canais e prazos de reclamação).
-- **Em esqueleto, com estrutura e factos reais:** termos.
-- **Capturas e vídeo:** `captures/phase-1/` (`node scripts/capture.mjs`, `node scripts/record-tour.mjs`).
+- A fixed strip on every page: "Conceito não oficial de redesenho, feito por Rafael Pilartes. Sem ligação ao Banco BAI."
+- Every content section ends with "[Conceito não oficial · informação de bancobai.ao, consultada em <date>]", linking to the official page.
+- No BAI logo file: the name is set in the project typeface. Cards are drawn for this concept.
+- No photos from the BAI site. Free-licence photos only (see [CREDITS.md](CREDITS.md)), and no identifiable minors.
+
+## Licence
+
+The **code** is MIT licensed, see [LICENSE](LICENSE). The licence does **not** cover the BAI name, brands, product names or any third-party content. Photos, font and flags keep their own licences, listed in [CREDITS.md](CREDITS.md).
+
+---
+
+## Resumo em português
+
+**Conceito não oficial de redesenho do site público do Banco BAI, feito por Rafael Pilartes como exercício de UI. Sem ligação ao Banco BAI.** As marcas e os nomes pertencem aos respectivos donos. Não há login, nem campos de dados pessoais, nem serviços reais: as acções reais abrem um aviso com link para o site oficial.
+
+- **O que tem:**
+  - hero com pessoas, o telemóvel do BAI Directo redesenhado e o cartão 3D;
+  - sete cartões com as cores dos cartões reais;
+  - a app numa transferência KWiK em sete ecrãs;
+  - divisor débito/crédito;
+  - câmbio com bandeiras, conversor e gráfico de exemplo;
+  - ilustrações próprias animadas;
+  - versão leve e respeito por `prefers-reduced-motion`.
+- **De onde vêm os factos:** de bancobai.ao, consultado a 18-12-2026, reescritos em linguagem simples. Cada secção tem a nota com o link oficial. O que o site não publica está dito como não encontrado.
+- **A auditoria completa** está em [docs/bai-audit.md](docs/bai-audit.md). Os problemas principais são:
+  - oito segmentos que repetem o catálogo;
+  - um carrossel de comunicados no topo;
+  - categorias de cartões confusas;
+  - a página KWiK partida;
+  - FAQ com texto interno;
+  - termos desactualizados;
+  - páginas muito pesadas (a de segurança tem 28,9 MB).
+- **Correr:** `npm install` e depois `npm run dev`, que abre em http://localhost:5194.
+- **Licença:** MIT só para o código. Não cobre o nome nem a marca BAI.
