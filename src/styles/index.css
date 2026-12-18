@@ -299,24 +299,70 @@ input[type='range'].range::-moz-range-thumb {
   }
 }
 
-/* BAI Directo screens: forward moves content left, as in the app. */
+/* BAI Directo screens: native push. The new screen slides in over the old one, which
+   drifts left and dims; the biometric sheet rises over the review. */
 .app-screen {
   transition:
-    transform 520ms var(--ease-drawer),
-    opacity 320ms ease;
+    transform 560ms var(--ease-drawer),
+    filter 560ms var(--ease-drawer);
+  will-change: transform;
+}
+.app-screen[data-state='on'] {
+  z-index: 2;
+  box-shadow: -18px 0 40px -18px rgb(0 14 35 / 0.35);
 }
 .app-screen[data-state='next'] {
-  transform: translateX(22%);
-  opacity: 0;
+  z-index: 3;
+  transform: translateX(100%);
   pointer-events: none;
 }
 .app-screen[data-state='past'] {
-  transform: translateX(-22%);
-  opacity: 0;
+  z-index: 1;
+  transform: translateX(-28%);
+  filter: brightness(0.9);
   pointer-events: none;
 }
+.app-screen[data-state='under'] {
+  z-index: 2;
+}
+.app-sheet {
+  z-index: 4;
+  pointer-events: none;
+}
+.app-sheet .sheet-scrim {
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+.app-sheet .sheet-panel {
+  transform: translateY(105%);
+  transition: transform 520ms var(--ease-drawer);
+}
+.app-sheet[data-state='on'] .sheet-scrim {
+  opacity: 1;
+}
+.app-sheet[data-state='on'] .sheet-panel {
+  transform: none;
+}
+.bio-line {
+  top: 22%;
+  opacity: 0;
+}
+.app-sheet[data-state='on'] .bio-line {
+  animation: bio-scan 1.4s var(--ease-in-out) infinite;
+}
+@keyframes bio-scan {
+  0%,
+  100% {
+    top: 22%;
+    opacity: 0.2;
+  }
+  50% {
+    top: 74%;
+    opacity: 1;
+  }
+}
 .app-screen[data-state='on'] .tap-ring {
-  animation: tap 1.6s var(--ease-out) 0.5s infinite;
+  animation: tap 1.6s var(--ease-out) 0.6s infinite;
 }
 @keyframes tap {
   0% {
@@ -327,39 +373,80 @@ input[type='range'].range::-moz-range-thumb {
     box-shadow: 0 0 0 14px rgb(0 161 224 / 0);
   }
 }
-.code-dot {
-  opacity: 0.25;
-  transition: opacity 200ms ease;
+.done-ring {
+  stroke-dasharray: 227;
+  stroke-dashoffset: 227;
+  transform: rotate(-90deg);
+  transform-origin: 42px 42px;
+  transition: stroke-dashoffset 700ms var(--ease-out) 150ms;
 }
-.app-screen[data-state='on'] .code-dot {
-  opacity: 1;
-}
-.done-check {
-  transform: scale(0.6);
+.done-fill {
+  transform: scale(0.4);
+  transform-origin: 42px 42px;
   opacity: 0;
   transition:
-    transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms,
-    opacity 200ms ease 200ms;
+    transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 420ms,
+    opacity 200ms ease 420ms;
 }
-.app-screen[data-state='on'] .done-check {
+.done-tick {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  transition: stroke-dashoffset 380ms var(--ease-out) 760ms;
+}
+.done-spark {
+  opacity: 0;
+  transform-origin: 42px 42px;
+  transform: scale(0.6);
+  transition:
+    opacity 300ms ease,
+    transform 600ms var(--ease-out);
+}
+.app-screen[data-state='on'] .done-ring {
+  stroke-dashoffset: 0;
+}
+.app-screen[data-state='on'] .done-fill {
   transform: none;
   opacity: 1;
 }
+.app-screen[data-state='on'] .done-tick {
+  stroke-dashoffset: 0;
+}
+.app-screen[data-state='on'] .done-spark {
+  opacity: 1;
+  transform: scale(1.08);
+}
 @media (prefers-reduced-motion: reduce) {
-  .app-screen {
+  .app-screen,
+  .app-sheet .sheet-panel {
     transition: opacity 200ms ease;
   }
   .app-screen[data-state='next'],
   .app-screen[data-state='past'] {
     transform: none;
+    opacity: 0;
   }
-  .app-screen[data-state='on'] .tap-ring {
-    animation: none;
-    box-shadow: 0 0 0 3px rgb(0 161 224 / 0.6);
-  }
-  .done-check {
-    transition: opacity 200ms ease;
+  .app-sheet .sheet-panel {
     transform: none;
+  }
+  .app-sheet {
+    transition: opacity 200ms ease;
+  }
+  .app-sheet:not([data-state='on']) {
+    opacity: 0;
+  }
+  .app-screen[data-state='on'] .tap-ring,
+  .bio-line {
+  top: 22%;
+  opacity: 0;
+}
+.app-sheet[data-state='on'] .bio-line {
+    animation: none;
+  }
+  .done-ring,
+  .done-fill,
+  .done-tick,
+  .done-spark {
+    transition: none;
   }
 }
 
