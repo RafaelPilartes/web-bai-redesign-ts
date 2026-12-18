@@ -24,3 +24,15 @@ export function exampleSeries(endValue: number, days = 30): RatePoint[] {
   const gap = endValue - walk[days - 1]
   return walk.map((w, i) => ({ day: `D${i + 1}`, value: w + (gap * i) / (days - 1) }))
 }
+
+/**
+ * Indicative conversion with the published rates. The bank buys foreign currency at the
+ * "compra" rate and sells it at the "venda" rate, so foreign → Kz uses compra, Kz → foreign
+ * uses venda, and two foreign currencies go through the kwanza.
+ */
+export function convert(amount: number, from: string, to: string, rates: Rate[] = RATES_SNAPSHOT): number {
+  if (!Number.isFinite(amount) || from === to) return amount
+  const find = (code: string) => rates.find((r) => r.code === code)
+  const kz = from === 'AOA' ? amount : amount * (find(from)?.buy ?? NaN)
+  return to === 'AOA' ? kz : kz / (find(to)?.sell ?? NaN)
+}
