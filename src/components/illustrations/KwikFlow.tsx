@@ -96,29 +96,35 @@ export function KwikFlow({ tone = 'dark', className = '' }: { tone?: 'dark' | 'l
           <stop offset="0" stopColor="#00A1E0" stopOpacity="0.9" />
           <stop offset="1" stopColor="#00A1E0" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="kw-line" gradientUnits="userSpaceOnUse" x1="90" y1="150" x2="330" y2="150">
+        <linearGradient id="kw-line" gradientUnits="userSpaceOnUse" x1="118" y1="150" x2="330" y2="150">
           <stop offset="0" stopColor="#00A1E0" stopOpacity="0.2" />
           <stop offset="1" stopColor="#00A1E0" />
         </linearGradient>
       </defs>
 
       {/* routes */}
-      <path id="kw-route" d="M90 150 C 170 150, 230 150, 330 150" fill="none" stroke={soft} strokeWidth="2" strokeDasharray="4 7" />
+      <path id="kw-route" d="M118 150 C 190 150, 240 150, 330 150" fill="none" stroke={soft} strokeWidth="2" strokeDasharray="4 7" />
       <path id="kw-a" d="M390 150 C 450 150, 470 80, 550 80" fill="none" stroke={soft} strokeWidth="2" strokeDasharray="4 7" />
       <path id="kw-b" d="M390 150 C 450 150, 470 220, 550 220" fill="none" stroke={soft} strokeWidth="2" strokeDasharray="4 7" />
-      <path className="kw-trail" d="M90 150 C 170 150, 230 150, 330 150" fill="none" stroke="url(#kw-line)" strokeWidth="3" strokeLinecap="round" />
+      <path className="kw-trail" d="M118 150 C 190 150, 240 150, 330 150" fill="none" stroke="url(#kw-line)" strokeWidth="3" strokeLinecap="round" />
       <path className="kw-trail-a" d="M390 150 C 450 150, 470 80, 550 80" fill="none" stroke="#00A1E0" strokeWidth="3" strokeLinecap="round" />
       <path className="kw-trail-b" d="M390 150 C 450 150, 470 220, 550 220" fill="none" stroke="#00A1E0" strokeWidth="3" strokeLinecap="round" />
 
       {/* you */}
+      {/* A small phone: frame, island, two lines of an amount screen and the send button. */}
       <g className="kw-tap">
-        <rect x="62" y="110" width="56" height="80" rx="12" fill={dark ? 'rgba(255,255,255,0.08)' : '#ffffff'} stroke={soft} strokeWidth="1.5" />
-        <rect x="74" y="160" width="32" height="14" rx="7" fill="#00A1E0" />
+        <rect x="66" y="104" width="48" height="92" rx="11" fill={dark ? '#0b1220' : '#0b1220'} />
+        <rect x="69" y="107" width="42" height="86" rx="8.5" fill={dark ? '#EAF1FA' : '#F4F6FA'} />
+        <rect x="82" y="110.5" width="16" height="4.5" rx="2.25" fill="#0b1220" />
+        <rect x="74" y="124" width="20" height="3" rx="1.5" fill="#A7B8D6" />
+        <rect x="74" y="131" width="30" height="6" rx="2" fill="#002D74" />
+        <rect x="74" y="143" width="32" height="12" rx="3" fill="#ffffff" stroke="#E3E9F2" strokeWidth="0.8" />
+        <rect x="74" y="175" width="32" height="10" rx="5" fill="#00A1E0" />
       </g>
-      <text x="90" y="214" textAnchor="middle" fill={ink} style={{ font: '500 15px "Rubik Variable", sans-serif' }}>
+      <text x="90" y="216" textAnchor="middle" fill={ink} style={{ font: '500 15px "Rubik Variable", sans-serif' }}>
         {t.you}
       </text>
-      <text x="90" y="234" textAnchor="middle" fill={muted} style={{ font: '400 12.5px "Rubik Variable", sans-serif' }}>
+      <text x="90" y="235" textAnchor="middle" fill={muted} style={{ font: '400 12.5px "Rubik Variable", sans-serif' }}>
         {t.bank}
       </text>
       <text className="kw-sent" x="90" y="96" textAnchor="middle" fill="#00A1E0" opacity="0" style={{ font: '500 12.5px "Rubik Variable", sans-serif' }}>

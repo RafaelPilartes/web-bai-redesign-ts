@@ -12,5 +12,4 @@ export const GSAP_EASE = {
   soft: 'power2.out',
 } as const
 
-export const INTRO_STORAGE_KEY = 'bai-concept:intro-seen'
 export const TIER_STORAGE_KEY = 'bai-concept:tier'

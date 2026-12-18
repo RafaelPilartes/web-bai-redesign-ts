@@ -38,8 +38,10 @@ export function ScamCheck({ className = '' }: { className?: string }) {
     <div ref={root} className={`grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-center ${className}`}>
       <div className="sc-bubble rounded-[28px] bg-white p-5 text-abyss shadow-[0_30px_80px_-30px_rgb(0_14_35/0.35)] ring-1 ring-mist sm:p-6">
         <div className="flex items-center gap-3 border-b border-mist pb-4">
-          <span className="grid size-10 place-items-center rounded-full bg-mist text-[13px] font-semibold text-slate" aria-hidden="true">
-            B
+          <span className="grid size-10 place-items-center rounded-full bg-[#E9EDF3] text-slate" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19">
+              <path d="M4.5 5.5h15v10h-9l-4.5 3.5v-3.5h-1.5z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+            </svg>
           </span>
           <div>
             <p className="text-[15px] font-semibold">

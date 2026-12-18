@@ -4,8 +4,9 @@ const PRICING = { pt: 'No preçário em vigor', en: 'In the current price list' 
 
 /**
  * Personal cards listed on bancobai.ao (consulted 2026-12-18).
- * Facts come from each card page; wording is ours. Looks are our own designs,
- * inspired by the colour of the real cards, never a copy of their artwork.
+ * Facts come from each card page; wording is ours. Looks are our own drawings: colours are
+ * sampled from the official card image on each page (`look.sourceImage`), the motif only
+ * echoes the kind of artwork the real card has. Never a copy of it.
  */
 export const CARDS: Card[] = [
   {
@@ -28,7 +29,7 @@ export const CARDS: Card[] = [
       { label: { pt: 'Comissões', en: 'Fees' }, value: PRICING },
     ],
     lossLine: '(+244) 222 641 849',
-    look: { from: '#FF7A1A', to: '#C81E1E', ink: '#FFF1E2', accent: '#FFB066', pattern: 'rays', pageTint: '#2A0B05' },
+    look: { stops: ['#50AED7', '#1F8AC5', '#0669AE', '#17437E'], angle: 25, ink: '#FFFFFF', accent: '#50AED7', detail: '#B9CFCC', pattern: 'rosettes', finish: 'gloss', pageTint: '#0A2447', sourceImage: 'https://www.bancobai.ao/media/2371/cartao-06.png' },
     faceLabel: 'Multicaixa',
     source: 'https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-debito-multicaixa',
   },
@@ -52,7 +53,7 @@ export const CARDS: Card[] = [
       { label: { pt: 'Comissões', en: 'Fees' }, value: PRICING },
     ],
     lossLine: '(+244) 924 100 100',
-    look: { from: '#FF6A3D', to: '#7A1650', ink: '#FFE6EE', accent: '#FF8F70', pattern: 'waves', pageTint: '#22071A' },
+    look: { stops: ['#E28134', '#C22F1E', '#BD2718', '#9F2C1A'], angle: 30, ink: '#FFFFFF', accent: '#E28134', detail: '#E28134', pattern: 'mesh', finish: 'gloss', pageTint: '#2A0B07', sourceImage: 'https://www.bancobai.ao/media/rqdan5qj/designer-29.png' },
     faceLabel: 'Mastercard',
     source: 'https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-de-debito-multimarca-mastercard',
   },
@@ -83,7 +84,7 @@ export const CARDS: Card[] = [
       { label: { pt: 'Validade', en: 'Valid for' }, value: { pt: '4 anos', en: '4 years' } },
     ],
     lossLine: '(+244) 222 641 849',
-    look: { from: '#1A1A1A', to: '#2E2614', ink: '#D9B25F', accent: '#E6BC62', pattern: 'weave', pageTint: '#14100A' },
+    look: { stops: ['#333120', '#212016', '#0D0C08', '#050503'], angle: 35, ink: '#C8C3AD', accent: '#C8C3AD', detail: '#606151', pattern: 'lattice', finish: 'metallic', pageTint: '#151515', sourceImage: 'https://www.bancobai.ao/media/2409/cartao-08.png' },
     faceLabel: 'Visa',
     source: 'https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-kamba',
   },
@@ -107,7 +108,7 @@ export const CARDS: Card[] = [
       { label: { pt: 'Comissões', en: 'Fees' }, value: PRICING },
     ],
     lossLine: '(+244) 222 641 849',
-    look: { from: '#10201B', to: '#3B1014', ink: '#EADBCB', accent: '#E5484D', pattern: 'arc', pageTint: '#120A0B' },
+    look: { stops: ['#A05645', '#64322C', '#3B1C1E', '#291F1F'], angle: 20, ink: '#FFFFFF', accent: '#A08474', detail: '#495141', pattern: 'painted', finish: 'matte', pageTint: '#1F1515', sourceImage: 'https://www.bancobai.ao/media/2400/cm_peq-03.png' },
     faceLabel: 'Multicaixa',
     source: 'https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-credito-multicaixa',
   },
@@ -137,7 +138,7 @@ export const CARDS: Card[] = [
       { label: { pt: 'Comissões', en: 'Fees' }, value: PRICING },
     ],
     lossLine: '(+244) 222 641 849',
-    look: { from: '#1F5FD6', to: '#00205A', ink: '#CFE0FF', accent: '#00A1E0', pattern: 'dots', pageTint: '#000E23' },
+    look: { stops: ['#175C8A', '#114166', '#091F39', '#0B1321'], angle: 30, ink: '#FFFFFF', accent: '#175C8A', detail: '#9AAEB0', pattern: 'halftone', finish: 'gloss', pageTint: '#0B1321', sourceImage: 'https://www.bancobai.ao/media/2413/classic-22-03.png' },
     faceLabel: 'Visa',
     source: 'https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-credito-bai-classic',
   },
@@ -161,7 +162,7 @@ export const CARDS: Card[] = [
       { label: { pt: 'Comissões', en: 'Fees' }, value: PRICING },
     ],
     lossLine: '(+244) 924 100 100',
-    look: { from: '#C2142F', to: '#560916', ink: '#FFE4E9', accent: '#FF6378', pattern: 'stripes', pageTint: '#1C050A' },
+    look: { stops: ['#F0F0EF', '#E4E3E0', '#D6D2CC', '#B8AA9D'], angle: 15, ink: '#5C564B', accent: '#F68529', detail: '#B8AA9D', pattern: 'clouds', finish: 'pearl', pageTint: '#24211C', sourceImage: 'https://www.bancobai.ao/media/5oilzfgg/cartao-credito-multicaixa-taag_banner.png' },
     faceLabel: 'Multicaixa',
     source: 'https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-de-credito-multicaixa-taag',
   },
@@ -184,7 +185,7 @@ export const CARDS: Card[] = [
       { label: { pt: 'Comissões', en: 'Fees' }, value: PRICING },
     ],
     lossLine: '(+244) 924 100 100',
-    look: { from: '#0E7C66', to: '#06302A', ink: '#CBF6E7', accent: '#2BD4A4', pattern: 'grid', pageTint: '#04160F' },
+    look: { stops: ['#FDE553', '#FCD23A', '#F7B627', '#F5941E', '#D47F20'], angle: 25, ink: '#231F20', accent: '#F5941E', detail: '#984A15', pattern: 'arrows', finish: 'gloss', pageTint: '#2B1606', sourceImage: 'https://www.bancobai.ao/media/1k3bbyeb/cartao2-15.png' },
     faceLabel: 'EMIS',
     source: 'https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-flex',
   },

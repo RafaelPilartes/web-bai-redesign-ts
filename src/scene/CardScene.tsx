@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { useLocale } from '../hooks/useLocale'
 import { useReducedMotion } from '../hooks/useMediaQuery'
 import type { Card } from '../types/card.interface'
+import type { CardFinish } from '../types/card.type'
 import type { CardStageProps } from '../types/scene.interface'
 import { CARD_RATIO, ensureCardFont, makeCardCanvas, paintBack, paintFront } from './cardPainter'
 
@@ -12,6 +13,14 @@ declare global {
   interface Window {
     __sceneReady?: boolean
   }
+}
+
+/** Surface per finish: printed gloss, soft matte, metallic foil or pearl coat. */
+const FINISH: Record<CardFinish, Partial<THREE.MeshPhysicalMaterial>> = {
+  gloss: { roughness: 0.3, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.2, emissiveIntensity: 0.42 },
+  matte: { roughness: 0.75, metalness: 0.05, clearcoat: 0.25, clearcoatRoughness: 0.5, iridescence: 0, emissiveIntensity: 0.4 },
+  metallic: { roughness: 0.38, metalness: 0.55, clearcoat: 0.7, clearcoatRoughness: 0.2, iridescence: 0.1, emissiveIntensity: 0.3 },
+  pearl: { roughness: 0.35, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.6, emissiveIntensity: 0.18 },
 }
 
 const W = 3.4
@@ -65,6 +74,7 @@ function CardMesh({ card, flipRef, interactive, fill, onReady }: Required<Pick<C
   const [front] = useState(() => new THREE.CanvasTexture(makeCardCanvas()))
   const [back] = useState(() => new THREE.CanvasTexture(makeCardCanvas()))
   const shown = useRef<Card | null>(null)
+  const frontMat = useRef<THREE.MeshPhysicalMaterial>(null)
   const spin = useRef({ t: 1, swapped: true, next: card })
 
   const paint = (c: Card) => {
@@ -77,7 +87,10 @@ function CardMesh({ card, flipRef, interactive, fill, onReady }: Required<Pick<C
       tex.anisotropy = 8
       tex.needsUpdate = true
     }
-    edge.color.set(c.look.to)
+    edge.color.set(c.look.stops[c.look.stops.length - 1])
+    const f = FINISH[c.look.finish]
+    Object.assign(frontMat.current ?? {}, f)
+    if (frontMat.current) frontMat.current.needsUpdate = true
     shown.current = c
     invalidate()
   }
@@ -160,6 +173,7 @@ function CardMesh({ card, flipRef, interactive, fill, onReady }: Required<Pick<C
         <mesh geometry={body} material={edge} position={[0, 0, -D / 2]} />
         <mesh geometry={face} position={[0, 0, D / 2 + 0.0015]}>
           <meshPhysicalMaterial
+            ref={frontMat}
             map={front}
             emissiveMap={front}
             emissive="#ffffff"

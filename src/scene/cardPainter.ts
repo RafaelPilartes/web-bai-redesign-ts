@@ -9,15 +9,10 @@ const FONT = '"Rubik Variable", Rubik, system-ui, sans-serif'
 
 export async function ensureCardFont(): Promise<void> {
   try {
-    await Promise.all([document.fonts.load(`600 64px ${FONT}`), document.fonts.load(`400 32px ${FONT}`)])
+    await Promise.all([document.fonts.load(`600 64px ${FONT}`), document.fonts.load(`400 32px ${FONT}`), document.fonts.load(`500 32px ${FONT}`)])
   } catch {
     /* fall back to system font */
   }
-}
-
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath()
-  ctx.roundRect(x, y, w, h, r)
 }
 
 function hexA(hex: string, a: number): string {
@@ -25,107 +20,184 @@ function hexA(hex: string, a: number): string {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`
 }
 
+/** Deterministic noise so every repaint of a card is identical. */
+function rng(seed: number) {
+  let s = seed
+  return () => {
+    s = (s * 16807) % 2147483647
+    return s / 2147483647
+  }
+}
+
+function faceGradient(ctx: CanvasRenderingContext2D, stops: string[], angle: number) {
+  const a = (angle * Math.PI) / 180
+  const cx = TEX_W / 2
+  const cy = TEX_H / 2
+  const r = Math.hypot(TEX_W, TEX_H) / 2
+  const g = ctx.createLinearGradient(cx - Math.cos(a) * r, cy - Math.sin(a) * r, cx + Math.cos(a) * r, cy + Math.sin(a) * r)
+  stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c))
+  return g
+}
+
 function pattern(ctx: CanvasRenderingContext2D, card: Card) {
-  const { ink, pattern: kind } = card.look
+  const { ink, detail, accent, pattern: kind, stops } = card.look
   const W = TEX_W
   const H = TEX_H
+  const rand = rng(kind.length * 977 + 13)
   ctx.save()
-  ctx.strokeStyle = hexA(ink, 0.16)
-  ctx.fillStyle = hexA(ink, 0.12)
-  ctx.lineWidth = 2
   switch (kind) {
-    case 'rays': {
-      for (let i = 0; i < 26; i++) {
-        const a = -Math.PI * 0.1 + (i / 26) * Math.PI * 0.62
-        ctx.beginPath()
-        ctx.moveTo(W * 1.02, H * 1.05)
-        ctx.lineTo(W * 1.02 - Math.cos(a) * W * 1.3, H * 1.05 - Math.sin(a) * W * 1.3)
-        ctx.stroke()
-      }
-      break
-    }
-    case 'waves': {
-      for (let i = 0; i < 18; i++) {
-        ctx.beginPath()
-        for (let x = 0; x <= W; x += 8) {
-          const y = H * 0.18 + i * 30 + Math.sin(x / 120 + i * 0.5) * 26
-          if (x === 0) ctx.moveTo(x, y)
-          else ctx.lineTo(x, y)
-        }
-        ctx.stroke()
-      }
-      break
-    }
-    case 'weave': {
-      ctx.strokeStyle = hexA(ink, 0.2)
-      const s = 34
-      for (let y = -s; y < H + s; y += s) {
-        for (let x = -s; x < W + s; x += s) {
-          const odd = ((x + y) / s) % 2 === 0
-          ctx.beginPath()
-          if (odd) {
-            ctx.moveTo(x, y + s / 2)
-            ctx.quadraticCurveTo(x + s / 2, y - s / 4, x + s, y + s / 2)
-          } else {
-            ctx.moveTo(x + s / 2, y)
-            ctx.quadraticCurveTo(x + s * 1.25, y + s / 2, x + s / 2, y + s)
-          }
-          ctx.stroke()
-        }
-      }
-      break
-    }
-    case 'dots': {
-      for (let y = 20; y < H; y += 22) {
-        for (let x = 20; x < W; x += 22) {
-          const d = Math.hypot(x - W * 0.85, y - H * 0.25) / W
-          const r = Math.max(0, 5.2 - d * 9)
-          if (r > 0.4) {
+    case 'rosettes': {
+      // Rings of fine dots, gathered towards the right edge.
+      const centres = [
+        [W * 0.86, H * 0.78, 150],
+        [W * 0.98, H * 0.3, 110],
+        [W * 0.66, H * 1.02, 120],
+      ] as const
+      for (const [cx, cy, R] of centres) {
+        for (let ring = 1; ring <= 9; ring++) {
+          const rr = (R * ring) / 9
+          const n = Math.round(ring * 9)
+          for (let i = 0; i < n; i++) {
+            const t = (i / n) * Math.PI * 2 + ring * 0.21
+            ctx.fillStyle = hexA(ring % 3 === 0 ? detail : ink, 0.3 + (ring % 3 === 0 ? 0.12 : 0))
             ctx.beginPath()
-            ctx.arc(x, y, r, 0, Math.PI * 2)
+            ctx.arc(cx + Math.cos(t) * rr, cy + Math.sin(t) * rr, 2.1, 0, Math.PI * 2)
             ctx.fill()
           }
         }
       }
       break
     }
-    case 'arc': {
-      for (let i = 0; i < 14; i++) {
+    case 'mesh': {
+      // A fine network of nodes and threads drifting across the face.
+      const pts = Array.from({ length: 70 }, () => [W * (0.35 + rand() * 0.75), H * rand()])
+      ctx.lineWidth = 1.2
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1])
+          if (d < 120) {
+            ctx.strokeStyle = hexA(ink, 0.16 * (1 - d / 120))
+            ctx.beginPath()
+            ctx.moveTo(pts[i][0], pts[i][1])
+            ctx.lineTo(pts[j][0], pts[j][1])
+            ctx.stroke()
+          }
+        }
+        ctx.fillStyle = hexA(ink, 0.28)
         ctx.beginPath()
-        ctx.arc(W * 0.92, H * 0.1, 120 + i * 34, 0, Math.PI * 2)
+        ctx.arc(pts[i][0], pts[i][1], 2.2, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      const glow = ctx.createRadialGradient(W * 0.15, H * 0.05, 0, W * 0.15, H * 0.05, W * 0.6)
+      glow.addColorStop(0, hexA(detail, 0.5))
+      glow.addColorStop(1, hexA(detail, 0))
+      ctx.fillStyle = glow
+      ctx.fillRect(0, 0, W, H)
+      break
+    }
+    case 'lattice': {
+      // Interlaced gold geometry over matte black.
+      const s = 88
+      ctx.lineWidth = 2
+      for (let y = -s; y < H + s; y += s) {
+        for (let x = -s; x < W + s; x += s) {
+          const ox = (Math.floor(y / s) % 2) * (s / 2)
+          ctx.strokeStyle = hexA(ink, 0.34)
+          ctx.beginPath()
+          ctx.arc(x + ox, y, s * 0.36, 0, Math.PI * 2)
+          ctx.stroke()
+          ctx.strokeStyle = hexA(detail, 0.7)
+          ctx.beginPath()
+          ctx.moveTo(x + ox, y - s * 0.5)
+          ctx.lineTo(x + ox + s * 0.5, y)
+          ctx.lineTo(x + ox, y + s * 0.5)
+          ctx.lineTo(x + ox - s * 0.5, y)
+          ctx.closePath()
+          ctx.stroke()
+        }
+      }
+      break
+    }
+    case 'painted': {
+      // Broad brushstrokes in the card's earth tones, with a seam of green.
+      const palette = [...stops, detail, accent]
+      for (let i = 0; i < 46; i++) {
+        const c = palette[Math.floor(rand() * palette.length)]
+        ctx.strokeStyle = hexA(c, 0.35 + rand() * 0.35)
+        ctx.lineWidth = 16 + rand() * 46
+        ctx.lineCap = 'round'
+        const y = H * (0.15 + rand() * 0.9)
+        ctx.beginPath()
+        ctx.moveTo(-40, y)
+        ctx.bezierCurveTo(W * 0.3, y - 60 + rand() * 120, W * 0.6, y - 80 + rand() * 160, W + 40, y - 40 + rand() * 80)
         ctx.stroke()
       }
-      ctx.fillStyle = hexA(card.look.accent, 0.22)
+      ctx.fillStyle = 'rgba(0,0,0,0.28)'
+      ctx.fillRect(0, 0, W, H * 0.42)
+      break
+    }
+    case 'halftone': {
+      // Big discs made of dots, fading into the dark side.
+      const discs = [
+        [W * 0.78, H * 0.42, 230],
+        [W * 0.5, H * 0.2, 120],
+        [W * 1.0, H * 0.95, 160],
+      ] as const
+      for (const [cx, cy, R] of discs) {
+        for (let y = cy - R; y < cy + R; y += 17) {
+          for (let x = cx - R; x < cx + R; x += 17) {
+            const d = Math.hypot(x - cx, y - cy) / R
+            if (d > 1) continue
+            ctx.fillStyle = hexA(detail, 0.1 + (1 - d) * 0.12)
+            ctx.beginPath()
+            ctx.arc(x, y, 1.4 + (1 - d) * 4.4, 0, Math.PI * 2)
+            ctx.fill()
+          }
+        }
+      }
+      break
+    }
+    case 'clouds': {
+      for (let i = 0; i < 18; i++) {
+        const x = rand() * W
+        const y = H * (0.2 + rand() * 0.8)
+        const r = 80 + rand() * 160
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r)
+        g.addColorStop(0, 'rgba(255,255,255,0.7)')
+        g.addColorStop(1, 'rgba(255,255,255,0)')
+        ctx.fillStyle = g
+        ctx.fillRect(x - r, y - r, r * 2, r * 2)
+      }
+      ctx.strokeStyle = hexA(detail, 0.5)
+      ctx.lineWidth = 2
       ctx.beginPath()
-      ctx.arc(W * 0.92, H * 0.1, 120, 0, Math.PI * 2)
-      ctx.fill()
+      ctx.moveTo(W * 0.36, H * 0.4)
+      ctx.quadraticCurveTo(W * 0.66, H * 0.26, W * 0.98, H * 0.22)
+      ctx.stroke()
+      ctx.strokeStyle = hexA(ink, 0.08)
+      ctx.lineWidth = 3
+      ctx.strokeRect(5, 5, W - 10, H - 10)
       break
     }
-    case 'stripes': {
-      ctx.lineWidth = 16
-      for (let i = -10; i < 30; i++) {
+    case 'arrows': {
+      ctx.lineWidth = 34
+      ctx.lineJoin = 'round'
+      ctx.lineCap = 'round'
+      // Kept between the name line and the number line, clear of all printing.
+      const arrows = [
+        [W * 0.7, H * 0.36, 0.85, 0.42],
+        [W * 0.92, H * 0.56, 0.55, 0.3],
+      ] as const
+      for (const [x, y, k, a] of arrows) {
+        ctx.strokeStyle = hexA(detail, a)
         ctx.beginPath()
-        ctx.moveTo(i * 60, H)
-        ctx.lineTo(i * 60 + H * 0.9, 0)
+        ctx.moveTo(x - 160 * k, y + 120 * k)
+        ctx.lineTo(x + 60 * k, y - 20 * k)
+        ctx.moveTo(x - 50 * k, y - 40 * k)
+        ctx.lineTo(x + 60 * k, y - 20 * k)
+        ctx.lineTo(x + 40 * k, y + 90 * k)
         ctx.stroke()
       }
-      break
-    }
-    case 'grid': {
-      for (let x = 0; x < W; x += 40) {
-        ctx.beginPath()
-        ctx.moveTo(x, 0)
-        ctx.lineTo(x, H)
-        ctx.stroke()
-      }
-      for (let y = 0; y < H; y += 40) {
-        ctx.beginPath()
-        ctx.moveTo(0, y)
-        ctx.lineTo(W, y)
-        ctx.stroke()
-      }
-      ctx.fillStyle = hexA(card.look.accent, 0.35)
-      ctx.fillRect(W * 0.62, H * 0.12, 160, 40)
       break
     }
   }
@@ -133,38 +205,42 @@ function pattern(ctx: CanvasRenderingContext2D, card: Card) {
 }
 
 function chip(ctx: CanvasRenderingContext2D, x: number, y: number) {
-  const w = 118
-  const h = 90
+  const w = 122
+  const h = 92
   const g = ctx.createLinearGradient(x, y, x + w, y + h)
-  g.addColorStop(0, '#F3D99A')
-  g.addColorStop(0.5, '#C9A24F')
-  g.addColorStop(1, '#F0D38C')
+  g.addColorStop(0, '#F5E1A8')
+  g.addColorStop(0.45, '#CFAE5E')
+  g.addColorStop(0.55, '#E7CB80')
+  g.addColorStop(1, '#B8913F')
   ctx.fillStyle = g
-  roundRect(ctx, x, y, w, h, 16)
-  ctx.fill()
-  ctx.strokeStyle = 'rgba(90,60,10,0.45)'
-  ctx.lineWidth = 2
   ctx.beginPath()
-  ctx.moveTo(x, y + h / 3)
-  ctx.lineTo(x + w * 0.35, y + h / 3)
-  ctx.moveTo(x, y + (2 * h) / 3)
-  ctx.lineTo(x + w * 0.35, y + (2 * h) / 3)
-  ctx.moveTo(x + w, y + h / 3)
-  ctx.lineTo(x + w * 0.65, y + h / 3)
-  ctx.moveTo(x + w, y + (2 * h) / 3)
-  ctx.lineTo(x + w * 0.65, y + (2 * h) / 3)
-  ctx.rect(x + w * 0.35, y + h * 0.22, w * 0.3, h * 0.56)
+  ctx.roundRect(x, y, w, h, 16)
+  ctx.fill()
+  ctx.strokeStyle = 'rgba(92,64,12,0.55)'
+  ctx.lineWidth = 2.2
+  ctx.beginPath()
+  ctx.roundRect(x + w * 0.34, y + h * 0.2, w * 0.32, h * 0.6, 10)
+  ;[1 / 3, 2 / 3].forEach((f) => {
+    ctx.moveTo(x, y + h * f)
+    ctx.lineTo(x + w * 0.34, y + h * f)
+    ctx.moveTo(x + w * 0.66, y + h * f)
+    ctx.lineTo(x + w, y + h * f)
+  })
+  ctx.moveTo(x + w / 2, y)
+  ctx.lineTo(x + w / 2, y + h * 0.2)
+  ctx.moveTo(x + w / 2, y + h * 0.8)
+  ctx.lineTo(x + w / 2, y + h)
   ctx.stroke()
 }
 
 function contactless(ctx: CanvasRenderingContext2D, x: number, y: number, ink: string) {
   ctx.save()
-  ctx.strokeStyle = hexA(ink, 0.85)
+  ctx.strokeStyle = hexA(ink, 0.9)
   ctx.lineWidth = 6
   ctx.lineCap = 'round'
   for (let i = 0; i < 4; i++) {
     ctx.beginPath()
-    ctx.arc(x, y, 14 + i * 14, -Math.PI / 4, Math.PI / 4)
+    ctx.arc(x, y, 12 + i * 13, -Math.PI / 4, Math.PI / 4)
     ctx.stroke()
   }
   ctx.restore()
@@ -173,19 +249,18 @@ function contactless(ctx: CanvasRenderingContext2D, x: number, y: number, ink: s
 export function paintFront(ctx: CanvasRenderingContext2D, card: Card, conceptLabel: string): void {
   const W = TEX_W
   const H = TEX_H
-  const { from, to, ink, accent } = card.look
+  const { stops, angle, ink } = card.look
   ctx.clearRect(0, 0, W, H)
-  const g = ctx.createLinearGradient(0, 0, W, H)
-  g.addColorStop(0, from)
-  g.addColorStop(1, to)
-  ctx.fillStyle = g
-  ctx.fillRect(0, 0, W, H)
-  const glow = ctx.createRadialGradient(W * 0.2, H * 0.1, 10, W * 0.2, H * 0.1, W * 0.7)
-  glow.addColorStop(0, hexA(accent, 0.28))
-  glow.addColorStop(1, hexA(accent, 0))
-  ctx.fillStyle = glow
+  ctx.fillStyle = faceGradient(ctx, stops, angle)
   ctx.fillRect(0, 0, W, H)
   pattern(ctx, card)
+
+  // A soft light sweep, as printed cards have.
+  const sweep = ctx.createLinearGradient(0, 0, W, H)
+  sweep.addColorStop(0, 'rgba(255,255,255,0.14)')
+  sweep.addColorStop(0.45, 'rgba(255,255,255,0)')
+  ctx.fillStyle = sweep
+  ctx.fillRect(0, 0, W, H)
 
   // Name in the project typeface (not the official logo).
   ctx.fillStyle = ink
@@ -198,48 +273,55 @@ export function paintFront(ctx: CanvasRenderingContext2D, card: Card, conceptLab
   ctx.arc(70 + bw + 18, 136, 11, 0, Math.PI * 2)
   ctx.fill()
 
-  ctx.fillStyle = hexA(ink, 0.85)
-  ctx.font = `400 30px ${FONT}`
+  ctx.fillStyle = hexA(ink, 0.9)
+  ctx.font = `500 28px ${FONT}`
   ctx.textAlign = 'right'
-  ctx.fillText(card.name.pt.replace('Débito ', '').replace('Crédito ', ''), W - 70, 136)
+  ctx.fillText(card.name.pt.replace('Débito ', '').replace('Crédito ', '').toUpperCase(), W - 70, 132)
   ctx.textAlign = 'left'
 
-  chip(ctx, 78, H * 0.38)
-  contactless(ctx, 252, H * 0.38 + 45, ink)
+  chip(ctx, 76, H * 0.37)
+  contactless(ctx, 252, H * 0.37 + 46, ink)
 
   ctx.fillStyle = ink
   ctx.font = `500 50px ${FONT}`
-  ctx.fillText('••••  ••••  ••••  2026', 78, H * 0.74)
+  ctx.fillText('••••  ••••  ••••  2026', 76, H * 0.74)
+  ctx.fillStyle = hexA(ink, 0.7)
+  ctx.font = `400 20px ${FONT}`
+  ctx.fillText('VÁLIDO ATÉ  12/30', 76, H * 0.74 + 40)
 
-  ctx.fillStyle = hexA(ink, 0.75)
-  ctx.font = `500 24px ${FONT}`
-  ctx.fillText(conceptLabel.toUpperCase(), 78, H - 62)
+  ctx.fillStyle = hexA(ink, 0.85)
+  ctx.font = `500 26px ${FONT}`
+  ctx.fillText(conceptLabel.toUpperCase(), 76, H - 58)
 
   ctx.textAlign = 'right'
   ctx.fillStyle = ink
   ctx.font = `italic 700 54px ${FONT}`
-  ctx.fillText(card.faceLabel, W - 70, H - 58)
+  ctx.fillText(card.faceLabel, W - 70, H - 56)
   ctx.textAlign = 'left'
 }
 
 export function paintBack(ctx: CanvasRenderingContext2D, card: Card, backNote: string): void {
   const W = TEX_W
   const H = TEX_H
-  const { from, to, ink } = card.look
-  const g = ctx.createLinearGradient(W, 0, 0, H)
-  g.addColorStop(0, to)
-  g.addColorStop(1, from)
-  ctx.fillStyle = g
+  const { stops, angle, ink } = card.look
+  ctx.fillStyle = faceGradient(ctx, [...stops].reverse(), angle + 180)
   ctx.fillRect(0, 0, W, H)
-  ctx.fillStyle = 'rgba(0,0,0,0.82)'
-  ctx.fillRect(0, 84, W, 120)
-  ctx.fillStyle = 'rgba(255,255,255,0.9)'
-  roundRect(ctx, 70, 262, W * 0.6, 84, 10)
+  ctx.fillStyle = '#121212'
+  ctx.fillRect(0, 84, W, 118)
+  const strip = ctx.createLinearGradient(0, 270, 0, 350)
+  strip.addColorStop(0, '#F6F4EF')
+  strip.addColorStop(1, '#E4E0D6')
+  ctx.fillStyle = strip
+  ctx.beginPath()
+  ctx.roundRect(70, 262, W * 0.6, 84, 10)
   ctx.fill()
   ctx.fillStyle = 'rgba(0,14,35,0.55)'
   ctx.font = `italic 400 30px ${FONT}`
   ctx.fillText('Exemplo · Example', 92, 316)
-  ctx.fillStyle = hexA(ink, 0.85)
+  ctx.fillStyle = 'rgba(0,14,35,0.8)'
+  ctx.font = `600 30px ${FONT}`
+  ctx.fillText('000', W * 0.6 + 96, 316)
+  ctx.fillStyle = hexA(ink, 0.9)
   ctx.font = `400 26px ${FONT}`
   const words = backNote.split(' ')
   let line = ''
@@ -260,4 +342,10 @@ export function makeCardCanvas(): HTMLCanvasElement {
   c.width = TEX_W
   c.height = TEX_H
   return c
+}
+
+/** CSS gradient for small swatches (lists, comparator, picker). */
+export function swatch(card: Card): string {
+  const { stops, angle } = card.look
+  return `linear-gradient(${angle + 90}deg, ${stops.join(', ')})`
 }

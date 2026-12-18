@@ -2,8 +2,10 @@ import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { useRef } from 'react'
 import { useLocale } from '../../hooks/useLocale'
+import { keepTogether } from '../../services/format'
 import type { Card } from '../../types/card.interface'
 import type { CardId } from '../../types/card.type'
+import { CardThumb } from './CardThumb'
 
 gsap.registerPlugin(useGSAP)
 
@@ -49,7 +51,7 @@ export function CardComparator({ cards, onClear, onRemove }: { cards: Card[]; on
               </td>
               {cards.map((k) => (
                 <th key={k.id} scope="col" className="cmp-col px-3 pb-4 align-bottom font-normal">
-                  <span className="mb-3 block h-12 w-[76px] rounded-[8px]" style={{ background: `linear-gradient(135deg, ${k.look.from}, ${k.look.to})` }} aria-hidden="true" />
+                  <CardThumb card={k} holder={copy.common.cardHolder} className="mb-3 w-[84px]" />
                   <span className="block text-[16px] font-semibold">{k.name[locale]}</span>
                   <button type="button" onClick={() => onRemove(k.id)} className="mt-1 cursor-pointer text-[12.5px] text-slate underline-offset-2 hover:underline">
                     {c.remove}
@@ -80,7 +82,7 @@ export function CardComparator({ cards, onClear, onRemove }: { cards: Card[]; on
                   <ul className="space-y-2">
                     {k.facts.map((f) => (
                       <li key={f.label.pt}>
-                        <span className="text-slate">{f.label[locale]}:</span> {f.value[locale]}
+                        <span className="text-slate">{f.label[locale]}:</span> {keepTogether(f.value[locale])}
                       </li>
                     ))}
                   </ul>

@@ -117,13 +117,13 @@ function PaymentFlow() {
         </div>
       </div>
       <div className="order-1 flex justify-center lg:order-2">
-        <PhoneFrame className="h-[min(50svh,520px)] lg:h-[min(72svh,640px)]">
+        <PhoneFrame fit="height" className="h-[min(60svh,560px)] lg:h-[min(72svh,640px)]">
           <AppScreens active={vm.step} />
         </PhoneFrame>
       </div>
       <div className="order-3 hidden lg:block">
         <div className="max-w-[30ch] rounded-[22px] bg-paper p-5">
-          <p className="text-[12px] font-semibold tracking-[0.06em] text-[#8a5a00] uppercase">{copy.directo.screens.exampleTag}</p>
+          <p className="text-[12px] font-semibold tracking-[0.06em] text-[#8a5a00] uppercase">{copy.common.example}</p>
           <p className="mt-2 text-[14.5px] leading-relaxed text-slate">{d.flowNote}</p>
         </div>
       </div>
@@ -155,7 +155,7 @@ export function BaiDirectoPage() {
         }
         visual={
           <div className="flex justify-center lg:justify-end">
-            <PhoneFrame className="w-full max-w-[280px] rotate-[4deg]">
+            <PhoneFrame className="w-full max-w-[290px] rotate-[4deg] text-haze" caption={d.screens.caption}>
               <AppScreens active={0} />
             </PhoneFrame>
           </div>

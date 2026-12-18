@@ -108,13 +108,7 @@ Fonte: https://www.bancobai.ao/pt/particulares/produtos/cartoes
 
 - Nenhum cartão tem TAEG ou anuidade na página: aparece sempre "De acordo com o preçário BAI em vigor". **Não encontrei valores de comissões** fora do PDF do preçário.
 - A FAQ geral também lista **BAI Gold** e **BAI Platinum**, mas estes cartões não têm página de produto (https://www.bancobai.ao/pt/particulares/apoio-ao-cliente/perguntas-frequentes).
-- Aspecto visual dos cartões reais, pelas imagens da listagem:
-  - Multicaixa débito: laranja-avermelhado.
-  - Multimarca Mastercard: gradiente laranja e vermelho.
-  - Crédito Multicaixa: escuro, com arte vermelha e verde.
-  - Kamba: preto, com padrão dourado.
-  - Classic: azul-marinho, com padrão de pontos.
-  - Página de cartões: cartões azuis com o globo.
+- Aspecto visual dos cartões reais: ver a secção 5.1, com as cores medidas nas imagens oficiais de cada página. Uma versão anterior desta auditoria descrevia o Débito Multicaixa como laranja; estava errado, porque o cartão dessa página é azul.
 
 ### 2.3 Crédito
 Fonte: https://www.bancobai.ao/pt/particulares/produtos/credito
@@ -157,6 +151,26 @@ Fonte: https://www.bancobai.ao/pt/particulares/servicos/internet-banking
 - Custos: tem activação e mensalidade "de acordo com o preçário". **Não encontrei os valores.**
 - Também o podem usar não clientes, que entram pela abertura de conta online.
 - Os limites de transferência estão num PDF: https://www.bancobai.ao/media/bdhn2otl/limites-diarios-de-transferencia-no-bai-directo-copiar.pdf
+
+### 2.5.1 A app real (consulta de 18-12-2026)
+- **Os links da app no site do BAI estão partidos.** O site liga a https://apps.apple.com/us/app/bai-directo/id454984675 e a https://play.google.com/store/apps/details?id=ao.bai.https. Os dois devolvem 404, e a ficha id454984675 já não existe na API do iTunes, em nenhum país. (https://www.bancobai.ao/pt/particulares/servicos/internet-banking)
+- **As apps actuais** chamam-se **BAI Particular** (App Store: https://apps.apple.com/ao/app/bai-particular/id6472233886, versão 1.25.03 de 22-10-2026, nota média 3,0 em 1034 avaliações; Google Play: `ao.bai.baidirecto.beta`) e **BAI Empresa** (https://apps.apple.com/ao/app/bai-empresa/id6479080857).
+- **Linguagem visual nas capturas públicas da App Store e do Google Play:**
+  - cabeçalho em faixa com gradiente (azul → verde-azulado → laranja) e o símbolo do BAI;
+  - folha branca de cantos arredondados por cima da faixa;
+  - campos com rótulo pequeno;
+  - botão principal azul-céu com seta;
+  - passos com anel de progresso ("Passo 1/5");
+  - cartão "Já aderiu ao BAI Directo?".
+
+  As capturas públicas só mostram o login, a validação de identidade por vídeo e a adesão. **Não encontrei capturas públicas** do ecrã inicial, dos movimentos nem das transferências.
+- **Funcionalidades anunciadas pelo BAI:**
+  - validação de operações por biometria, com Face ID ou impressão digital: https://www.bancobai.ao/pt/institucional/imprensa/noticias/bai-directo-validacao-de-operacoes-por-leitura-biometrica
+  - código de confirmação também por WhatsApp: https://www.bancobai.ao/pt/institucional/imprensa/noticias/bai-directo-recepcao-do-codigo-de-confirmacao-via-whatsapp
+  - geolocalização de ATM, saldo do Kamba em tempo real, QR Code, Crédito Pessoal Online e gestor com vídeo: https://www.bancobai.ao/pt/institucional/imprensa/noticias/actualizacao-do-bai-directo
+  - bloqueio do cartão e recuperação de credenciais na app: https://www.bancobai.ao/pt/agente-bancario/servicos/internet-banking/melhorias-bai-directo
+- **O Multicaixa Express não é do BAI.** É a app da EMIS (App Store id1433675921). Fica fora dos ecrãs do conceito.
+- **No conceito**, os ecrãs mantêm a estrutura reconhecível da app real: faixa de cabeçalho, folha branca, passos com anel, botão azul-céu e confirmação por biometria. O gradiente usa só os azuis da marca.
 
 **BAI Paga**
 - Pagar com código QR ou por referência, a partir do BAI Directo, em lojas físicas e online. O cliente recebe uma notificação instantânea.
@@ -283,6 +297,26 @@ Retirado das folhas de estilo do site: [frameworks](https://www.bancobai.ao/sb/c
 - O marinho `#002D74` é a âncora. À volta dele cria-se uma escala de azuis com contraste verificado, em vez das cores por omissão do Bootstrap.
 - O ciano `#00A1E0` fica só como cor de acção e de foco. Em texto sobre branco não passa AA, por isso usa-se uma variante mais escura.
 - O nome "BAI" é escrito na fonte do projecto. **Não se usa o ficheiro do logótipo** (`/media/2581/logo_novos_prancheta-1-copia-2.svg`).
+
+### 5.1 Cores dos cartões reais
+
+Medidas a 18-12-2026 nas imagens publicadas em cada página de cartão. O método foi a quantização da imagem a 6 cores, mais leituras pontuais na face do cartão. O conceito usa só estas cores e um acabamento semelhante, com motivos desenhados por nós, sem copiar a arte.
+
+| Cartão | Página oficial | Imagem medida | Cores medidas (claro → escuro) | Arte e acabamento do real | Motivo no conceito | Tom da página |
+|---|---|---|---|---|---|---|
+| Débito Multicaixa | https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-debito-multicaixa | https://www.bancobai.ao/media/2371/cartao-06.png | `#50AED7` `#1F8AC5` `#0669AE` `#17437E`, pormenor `#B9CFCC` | Azul vivo, rosetas de pontos brancos à direita, brilhante | rosetas de pontos | `#0A2447` |
+| Débito Multimarca Mastercard | https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-de-debito-multimarca-mastercard | https://www.bancobai.ao/media/rqdan5qj/designer-29.png | `#E28134` `#C22F1E` `#BD2718` `#9F2C1A` | Laranja a vermelho, linhas finas, brilhante | malha de linhas | `#2A0B07` |
+| Kamba Visa Pré-Pago | https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-kamba | https://www.bancobai.ao/media/2409/cartao-08.png (também `/media/2396/mockups_prancheta-1-copia-9.png`) | `#333120` `#212016` `#0D0C08` `#050503`, padrão `#C8C3AD` `#606151` | Preto com treliça geométrica dourada | treliça dourada, metalizado | `#151515` |
+| Crédito Multicaixa | https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-credito-multicaixa | https://www.bancobai.ao/media/2400/cm_peq-03.png | `#A05645` `#64322C` `#3B1C1E` `#291F1F`, verde `#495141`, `#A08474` | Pintura de paisagem em tons de terra, mate | pinceladas em tons de terra | `#1F1515` |
+| Crédito BAI Classic | https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-credito-bai-classic | https://www.bancobai.ao/media/2413/classic-22-03.png | `#175C8A` `#114166` `#091F39` `#0B1321`, pontos `#9AAEB0` | Azul-marinho com círculos de pontos, brilhante | discos de meio-tom | `#0B1321` |
+| Crédito Multicaixa TAAG | https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-de-credito-multicaixa-taag | https://www.bancobai.ao/media/5oilzfgg/cartao-credito-multicaixa-taag_banner.png | `#F0F0EF` `#E4E3E0` `#D6D2CC` `#B8AA9D`, acento `#F68529` | Cinza-prata claro com céu e avião, nacarado | nuvens e rasto, sem avião nem logótipo | `#24211C` |
+| FLEX | https://www.bancobai.ao/pt/particulares/produtos/cartoes/cartao-flex | https://www.bancobai.ao/media/1k3bbyeb/cartao2-15.png (também `/media/2394/mockups_prancheta-1-copia-7.png`) | `#FDE553` `#FCD23A` `#F7B627` `#F5941E` `#D47F20`, `#984A15` | Amarelo a laranja com setas, brilhante | setas | `#2B1606` |
+
+- Ficaram confirmados os 7 cartões de particulares que o site lista. Não houve nenhum por confirmar.
+- O tom só se aplica à secção onde o cartão aparece; o resto do site fica sempre nos azuis da marca e em neutros. No Kamba usa-se um grafite neutro (`#151515`) em vez do preto-oliva do cartão, para não puxar ao verde.
+- O tom que a secção assume é o tom mais escuro de cada cartão, escurecido para o texto branco passar AA. No Classic é o próprio `#0B1321`.
+- Há cartões laranja, mas só dois: o Multimarca Mastercard (laranja a vermelho) e o FLEX (amarelo a laranja). Verde só aparece como pormenor na pintura do Crédito Multicaixa.
+- O texto impresso usa a cor do real: branco em quase todos, `#231F20` no FLEX e cinza-acastanhado no TAAG.
 
 ---
 

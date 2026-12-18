@@ -48,7 +48,7 @@ for (const vp of [
   await wheel(page, mobile ? 2600 : 2200, 80, 20)
   await page.waitForTimeout(800)
 
-  await page.goto(`${baseUrl}/particulares?full#cartoes`, { waitUntil: 'networkidle' })
+  await page.goto(`${baseUrl}/particulares?full&nointro#cartoes`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(1800)
   await page.locator('fieldset label', { hasText: 'Crédito' }).click()
   await page.waitForTimeout(1100)
@@ -63,7 +63,7 @@ for (const vp of [
   await wheel(page, mobile ? 2100 : 1100, 60, 22)
   await page.waitForTimeout(1400)
 
-  await page.goto(`${baseUrl}/bai-directo?full`, { waitUntil: 'networkidle' })
+  await page.goto(`${baseUrl}/bai-directo?full&nointro`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(2000)
   await wheel(page, mobile ? 4200 : 4000, 40, 26) // the payment happens step by step
   await page.waitForTimeout(1200)

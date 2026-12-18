@@ -13,7 +13,8 @@ A base de tudo é a auditoria: [`docs/bai-audit.md`](docs/bai-audit.md). Tem o m
 - **Nenhuma recolha de dados.** Não há login nem campos de cartão, conta, PIN, telefone ou dados pessoais. Os ecrãs da app são desenhos e não têm `<input>`. O simulador só usa sliders de montante, prazo e taxa de exemplo.
 - **Acções reais vão para o modal.** Abrir conta, entrar, pedir cartão e descarregar a app abrem um modal (`<dialog>`) que explica que isto é um conceito e liga ao site oficial.
 - **Fora dos motores de busca.** O `index.html` tem `meta robots noindex,nofollow` e o `public/robots.txt` tem `Disallow: /`.
-- **Sem logótipo oficial.** "BAI" está escrito em Rubik, com um ponto ciano. Os cartões foram desenhados em canvas por nós, inspirados na cor dos reais, sem copiar a arte.
+- **Sem logótipo oficial.** "BAI" está escrito em Rubik, com um ponto ciano.
+- **Cartões com as cores reais.** Os cartões são desenhados em canvas por nós. As cores foram medidas na imagem oficial de cada página de cartão e o acabamento acompanha o do real (brilhante, mate, metalizado ou nacarado). A cor que a página assume é o tom mais escuro de cada cartão. As fontes estão em `docs/bai-audit.md` §5.1 e em `look.sourceImage` (`src/constants/cards.ts`). A arte não é copiada.
 - **Factos do BAI, texto nosso.** Montantes, prazos e limites são os publicados, reescritos em linguagem mais clara. O que não estava publicado, como taxas de juro, comissões, limites do KWiK e histórico do câmbio, aparece como **exemplo** marcado ou com a indicação "não encontrado".
 - **Termos e políticas.** Cada documento tem índice, resumo em linguagem simples e pontos-chave, com link para o PDF oficial. O texto legal não é reproduzido.
 
@@ -79,11 +80,14 @@ Tipografia: **Rubik** variável, a mesma do site oficial, com títulos em caixa 
   - Ao trocar de cartão, roda sobre si mesmo e a arte muda quando está de perfil.
   - A cor das secções escuras acompanha o cartão escolhido.
 - **Abertura.**
-  - Só aparece na primeira visita (`localStorage`).
+  - Aparece em cada carregamento completo da página, incluindo ao recarregar. Nas navegações internas não aparece, porque vive no layout, que se mantém montado.
   - "BAI" desenha-se em contorno, preenche-se e o ponto cai no lugar.
   - O progresso por baixo é real: fonte, chunk 3D e evento `load`.
   - Tem botão "Saltar".
-- **BAI Directo.** Seis ecrãs redesenhados. Um pagamento da luz avança passo a passo com o scroll (pin) e o próximo toque é marcado com um anel.
+- **BAI Directo.**
+  - Telemóvel genérico em CSS: proporção 19,5:9, aro metálico, ilha com lente, botões laterais, reflexo no vidro e sombra em camadas.
+  - Seis ecrãs em HTML/SVG, desenhados a 300 px e escalados como maquete, sem imagens: barra de estado, navegação, separadores, teclado numérico e dados de exemplo.
+  - O pagamento avança passo a passo com o scroll (pin) e o próximo toque é marcado com um anel.
 - **Ilustrações próprias.**
   - KWiK: envio → EMIS → banco ou carteira, com cronómetro.
   - Burla por SMS: os sinais são sublinhados um a um.

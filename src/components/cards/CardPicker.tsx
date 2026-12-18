@@ -1,6 +1,7 @@
 import type { Card } from '../../types/card.interface'
 import type { CardId } from '../../types/card.type'
 import { useLocale } from '../../hooks/useLocale'
+import { CardThumb } from './CardThumb'
 
 /** Row of swatches. Choosing one turns the 3D card and recolours the page. */
 export function CardPicker({
@@ -31,7 +32,7 @@ export function CardPicker({
               type="button"
               aria-pressed={on}
               onClick={() => onSelect(c.id)}
-              className={`press group flex cursor-pointer items-center gap-2.5 rounded-full py-1 pr-3.5 pl-1 text-[13px] ring-1 ring-inset transition-[background-color,box-shadow,color] ${
+              className={`press group flex cursor-pointer items-center gap-2.5 rounded-full py-1 pr-3.5 pl-1.5 text-[13px] ring-1 ring-inset transition-[background-color,box-shadow,color] ${
                 tone === 'dark'
                   ? on
                     ? 'bg-white text-abyss ring-white'
@@ -41,11 +42,7 @@ export function CardPicker({
                     : 'text-navy ring-navy/20 hover:ring-navy/50'
               }`}
             >
-              <span
-                aria-hidden="true"
-                className="h-6 w-9 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)]"
-                style={{ background: `linear-gradient(135deg, ${c.look.from}, ${c.look.to})` }}
-              />
+              <CardThumb card={c} holder={copy.common.cardHolder} className="w-10" />
               {c.name[locale]}
             </button>
           </li>

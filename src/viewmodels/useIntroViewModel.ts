@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { INTRO_STORAGE_KEY } from '../constants/motion'
 import { useReducedMotion } from '../hooks/useMediaQuery'
 import { useTier } from '../hooks/useTier'
 import { markIntroDone } from '../services/introGate'
 import { loadCardScene } from '../services/scenePreload'
-import { storage } from '../services/storage'
 
 type Phase = 'loading' | 'leaving' | 'gone'
 
@@ -12,13 +10,14 @@ const MIN_MS = 1400
 const MAX_MS = 7000
 
 /**
- * Opening shown on the first visit only. Progress is real: it counts the font,
- * the 3D chunk (full tier) and the page's own load event.
+ * Opening shown on every full page load (reload included), never on in-app navigation:
+ * it lives in the layout, which stays mounted across routes. Progress is real: it counts
+ * the font, the 3D chunk (full tier) and the page's own load event.
  */
 export function useIntroViewModel() {
   const { tier } = useTier()
   const reduced = useReducedMotion()
-  const [show] = useState(() => !storage.get(INTRO_STORAGE_KEY) && !new URLSearchParams(window.location.search).has('nointro'))
+  const [show] = useState(() => !new URLSearchParams(window.location.search).has('nointro'))
   const [progress, setProgress] = useState(0)
   const [phase, setPhase] = useState<Phase>(show ? 'loading' : 'gone')
   const started = useRef(0)
@@ -64,7 +63,6 @@ export function useIntroViewModel() {
   }, [show, tier, reduced])
 
   const complete = () => {
-    storage.set(INTRO_STORAGE_KEY, '1')
     setPhase('gone')
     markIntroDone()
   }

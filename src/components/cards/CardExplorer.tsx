@@ -10,6 +10,7 @@ import { useCardsViewModel } from '../../viewmodels/useCardsViewModel'
 import { ConceptAction } from '../ui/Button'
 import { CardComparator } from './CardComparator'
 import { CardStage } from './CardStage'
+import { CardThumb } from './CardThumb'
 
 gsap.registerPlugin(useGSAP, Flip)
 
@@ -129,10 +130,10 @@ export function CardExplorer() {
                       aria-label={`${card.name[locale]}, ${c.kinds[card.kind]}, ${card.network[locale]}, ${card.where[locale]}`}
                       className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 text-left"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="h-12 w-[76px] shrink-0 rounded-[8px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] transition-transform duration-300 ease-[var(--ease-out)] group-hover:-rotate-3"
-                        style={{ background: `linear-gradient(135deg, ${card.look.from}, ${card.look.to})` }}
+                      <CardThumb
+                        card={card}
+                        holder={copy.common.cardHolder}
+                        className="w-[76px] transition-transform duration-300 ease-[var(--ease-out)] group-hover:-rotate-3"
                       />
                       <span className="min-w-0">
                         <span className="block text-[16px] font-medium">{card.name[locale]}</span>

@@ -39,8 +39,9 @@ export function CambioPage() {
             <tbody>
               {rates.map((r) => (
                 <tr key={r.code} className="border-t border-mist">
-                  <th scope="row" className="px-4 py-4 font-semibold text-navy sm:px-5">
-                    {r.code}
+                  <th scope="row" className="px-4 py-3.5 font-normal sm:px-5">
+                    <span className="block font-semibold text-navy">{r.code}</span>
+                    <span className="block text-[13px] text-slate">{r.name[locale]}</span>
                   </th>
                   <td className="px-4 py-4 text-right sm:px-5">{formatNumber(r.buy, locale)}</td>
                   <td className="px-4 py-4 text-right sm:px-5">{formatNumber(r.sell, locale)}</td>

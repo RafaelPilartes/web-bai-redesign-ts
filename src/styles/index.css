@@ -384,3 +384,17 @@ input[type='range'].range::-moz-range-thumb {
     transform: translateY(260%);
   }
 }
+
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

@@ -155,7 +155,7 @@ function DirectoTeaser() {
     <Section tone="tinted" source={OFFICIAL.directo}>
       <div className="grid items-center gap-16 lg:grid-cols-[1fr_1.1fr]">
         <div ref={ref} className="flex justify-center lg:order-2">
-          <PhoneFrame className="w-full max-w-[300px]">
+          <PhoneFrame className="w-full max-w-[300px] text-haze" caption={copy.directo.screens.caption}>
             <AppScreens active={step} />
           </PhoneFrame>
         </div>
@@ -242,7 +242,8 @@ export function HomePage() {
           {rates.slice(0, 4).map((r) => (
             <div key={r.code} className="rounded-[24px] bg-white p-6 ring-1 ring-mist">
               <p className="text-[15px] font-semibold tracking-[0.02em] text-navy">{r.code}</p>
-              <dl className="mt-6 grid grid-cols-2 gap-3 tabular">
+              <p className="text-[13px] text-slate">{r.name[locale]}</p>
+              <dl className="mt-5 grid grid-cols-2 gap-3 tabular">
                 <div>
                   <dt className="text-[12px] text-slate">{h.exchange.buy}</dt>
                   <dd className="mt-1 text-[20px] font-medium tracking-[-0.02em]">{formatNumber(r.buy, locale)}</dd>
