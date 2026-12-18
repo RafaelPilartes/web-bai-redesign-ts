@@ -526,3 +526,16 @@ input[type='range'].range::-moz-range-thumb {
     transform: none !important;
   }
 }
+
+/* Tiles that rise a touch under a fine pointer. */
+.lift {
+  transition:
+    transform 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 40px -26px rgb(0 45 116 / 0.45);
+  }
+}

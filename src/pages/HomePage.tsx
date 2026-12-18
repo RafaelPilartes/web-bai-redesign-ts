@@ -1,131 +1,38 @@
-import { useGSAP } from '@gsap/react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect, useRef, useState } from 'react'
-import { CardPicker } from '../components/cards/CardPicker'
-import { CardStage } from '../components/cards/CardStage'
+import { DebitCreditSlider } from '../components/cards/DebitCreditSlider'
 import { AppScreens } from '../components/directo/AppScreens'
 import { PhoneFrame } from '../components/directo/PhoneFrame'
-import { KwikFlow } from '../components/illustrations/KwikFlow'
+import { CardShowcase } from '../components/home/CardShowcase'
+import { HeroPeople } from '../components/home/HeroPeople'
 import { ScamCheck } from '../components/illustrations/ScamCheck'
+import { AtmNetwork, BusinessScene, Padlock, TransferFlight } from '../components/illustrations/Scenes'
 import { Eyebrow } from '../components/ui/Badge'
-import { Arrow, ButtonLink, ConceptAction } from '../components/ui/Button'
-import { ConceptNote } from '../components/ui/ConceptNote'
-import { Container } from '../components/ui/Container'
+import { Arrow, ButtonLink } from '../components/ui/Button'
+import { Flag } from '../components/ui/Flag'
 import { RevealGroup, RevealText } from '../components/ui/Reveal'
+import { ScrollBand } from '../components/ui/ScrollBand'
 import { Section } from '../components/ui/Section'
+import { PAYMENT_STEPS } from '../constants/flows'
 import { ROUTES } from '../constants/routes'
 import { CONSULTED_ON, OFFICIAL, SUPPORT_LINE, SUPPORT_LINE_HREF } from '../constants/site'
 import { useLocale } from '../hooks/useLocale'
 import { useReducedMotion } from '../hooks/useMediaQuery'
-import { formatDate, formatNumber } from '../services/format'
 import { getRatesSnapshot } from '../services/exchange.service'
-import { useCardsViewModel } from '../viewmodels/useCardsViewModel'
+import { formatDate, formatNumber } from '../services/format'
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+const H2 = 'text-title font-semibold tracking-[-0.035em]'
 
-function HeroStage() {
-  const { copy, path, locale } = useLocale()
-  const h = copy.home
-  const vm = useCardsViewModel()
-  const reduced = useReducedMotion()
-  const wrap = useRef<HTMLElement>(null)
-  const flipRef = useRef(0)
-  const pinned = !reduced
-
-  useGSAP(
-    () => {
-      if (!pinned) return
-      const tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: wrap.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.6,
-          onUpdate: (self) => {
-            // One full turn between 8% and 62% of the stage: front → back → front.
-            const p = gsap.utils.clamp(0, 1, (self.progress - 0.08) / 0.54)
-            flipRef.current = gsap.parseEase('power2.inOut')(p) * 2
-          },
-        },
-      })
-      tl.to('.hero-copy', { y: -90, opacity: 0, duration: 0.25 }, 0.12)
-        .to('.hero-hint', { opacity: 0, duration: 0.08 }, 0.02)
-        .fromTo('.cards-copy', { y: 60, opacity: 0, pointerEvents: 'none' }, { y: 0, opacity: 1, pointerEvents: 'auto', duration: 0.22 }, 0.42)
-        .to({}, { duration: 0.28 })
-    },
-    { scope: wrap, dependencies: [pinned] },
-  )
-
-  const heroCopy = (
-    <div className={`hero-copy ${pinned ? 'lg:flex lg:h-full lg:flex-col lg:justify-center' : ''}`}>
-      <Eyebrow tone="dark">{h.eyebrow}</Eyebrow>
-      <RevealText as="h1" hero className="max-w-[13ch] text-display font-semibold tracking-[-0.045em]">
-        {h.title}
-      </RevealText>
-      <RevealGroup hero>
-        <p className="mt-6 max-w-[44ch] text-[17px] leading-relaxed text-haze sm:text-[19px]">{h.lead}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ConceptAction action={h.ctaPrimary} href={OFFICIAL.onlineAccount}>
-            {h.ctaPrimary} <Arrow />
-          </ConceptAction>
-          <ButtonLink to={`${path(ROUTES.personal)}#cartoes`} variant="ghost">
-            {h.ctaSecondary}
-          </ButtonLink>
-        </div>
-      </RevealGroup>
-    </div>
-  )
-
-  const cardsCopy = (
-    <div className={pinned ? 'cards-copy absolute inset-x-0 bottom-16 flex flex-col justify-end opacity-0 lg:inset-y-0 lg:justify-center' : 'cards-copy mt-24'}>
-      <div className="hidden sm:block">
-        <Eyebrow tone="dark">{h.cards.eyebrow}</Eyebrow>
-      </div>
-      <h2 className="max-w-[18ch] text-[clamp(1.9rem,1rem+2.3vw,3.3rem)] leading-[1.02] font-semibold tracking-[-0.035em]">{h.cards.title}</h2>
-      <p className="mt-4 hidden max-w-[46ch] text-[16.5px] leading-relaxed text-haze xl:block">{h.cards.lead}</p>
-      <div className="mt-6">
-        <CardPicker cards={vm.cards} selectedId={vm.selected.id} onSelect={vm.select} scroll />
-      </div>
-      <p className="mt-4 max-w-[52ch] text-[14.5px] leading-snug text-white/85" aria-live="polite">
-        <span className="font-medium text-white">{vm.selected.name[locale]}</span> · {vm.selected.pitch[locale]}
-      </p>
-      <ButtonLink to={`${path(ROUTES.personal)}#cartoes`} variant="light" className="mt-5 self-start">
-        {h.cards.cta} <Arrow />
-      </ButtonLink>
-    </div>
-  )
-
+function Photo({ name, sizes, ratio, className = '', big, small }: { name: string; sizes: string; ratio: string; className?: string; big: number; small: number }) {
   return (
-    <section ref={wrap} aria-label={h.title} className="tinted grain relative text-white" style={{ height: pinned ? '280svh' : 'auto' }}>
-      <div className={`${pinned ? 'sticky top-0 h-[100svh]' : ''} overflow-hidden`}>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[-20%] right-[-20%] size-[90vmax] rounded-full"
-          style={{ background: `radial-gradient(closest-side, ${vm.selected.look.accent}40, transparent 70%)`, transition: 'background 700ms ease' }}
-        />
-        <Container className="relative z-10 flex h-full flex-col pt-[calc(var(--strip-h)+var(--header-h))] lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-center">
-          <div className={`relative order-2 pb-10 lg:order-1 lg:pb-0 ${pinned ? 'lg:h-full' : 'lg:py-24'}`}>
-            {heroCopy}
-            {cardsCopy}
-          </div>
-          <div className="relative order-1 h-[37svh] shrink-0 sm:h-[42svh] lg:order-2 lg:h-[78svh]">
-            <CardStage card={vm.selected} flipRef={flipRef} fill={0.86} className="absolute inset-0" />
-          </div>
-        </Container>
-        {pinned && (
-          <p className="hero-hint absolute right-8 bottom-6 z-10 hidden items-center gap-2 text-[12.5px] text-haze lg:right-12 lg:flex">
-            <span className="hint-dot block h-6 w-[2px] overflow-hidden rounded-full bg-white/20" aria-hidden="true" />
-            {h.scrollHint}
-          </p>
-        )}
-        <Container className={pinned ? 'absolute inset-x-0 bottom-0 z-10' : 'relative z-10'}>
-          <ConceptNote href={OFFICIAL.cards} tone="dark" />
-          <div className="h-5" />
-        </Container>
-      </div>
-    </section>
+    <img
+      src={`/photos/${name}-${big}.webp`}
+      srcSet={`/photos/${name}-${small}.webp ${small}w, /photos/${name}-${big}.webp ${big}w`}
+      sizes={sizes}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      className={`w-full object-cover ${ratio} ${className}`}
+    />
   )
 }
 
@@ -136,13 +43,12 @@ function DirectoTeaser() {
   const [step, setStep] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
 
-  // Quietly cycles the app screens while the phone is on screen.
   useEffect(() => {
     if (reduced) return
     let timer = 0
     const io = new IntersectionObserver(([e]) => {
       window.clearInterval(timer)
-      if (e.isIntersecting) timer = window.setInterval(() => setStep((s) => (s + 1) % 6), 2200)
+      if (e.isIntersecting) timer = window.setInterval(() => setStep((s) => (s + 1) % PAYMENT_STEPS), 2400)
     })
     if (ref.current) io.observe(ref.current)
     return () => {
@@ -153,15 +59,10 @@ function DirectoTeaser() {
 
   return (
     <Section tone="navy" source={OFFICIAL.directo}>
-      <div className="grid items-center gap-16 lg:grid-cols-[1fr_1.1fr]">
-        <div ref={ref} className="flex justify-center lg:order-2">
-          <PhoneFrame className="w-full max-w-[300px] text-haze" caption={copy.directo.screens.caption}>
-            <AppScreens active={step} />
-          </PhoneFrame>
-        </div>
-        <div className="lg:order-1">
+      <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+        <div>
           <Eyebrow tone="dark">{d.eyebrow}</Eyebrow>
-          <RevealText className="max-w-[14ch] text-title font-semibold tracking-[-0.035em]">{d.title}</RevealText>
+          <RevealText className={`max-w-[14ch] ${H2}`}>{d.title}</RevealText>
           <RevealGroup>
             <p className="mt-6 max-w-[46ch] text-[18px] leading-relaxed text-haze">{d.lead}</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -177,6 +78,17 @@ function DirectoTeaser() {
             </ButtonLink>
           </RevealGroup>
         </div>
+        <div ref={ref} className="relative">
+          <div className="overflow-hidden rounded-[32px] ring-1 ring-white/10">
+            <Photo name="directo-man-phone" big={1400} small={800} sizes="(min-width: 1024px) 640px, 100vw" ratio="aspect-[4/5] sm:aspect-[16/12]" />
+          </div>
+          <div className="absolute right-4 -bottom-10 w-[46%] max-w-[250px] rotate-[5deg] drop-shadow-[0_40px_50px_rgb(0_14_35/0.6)] sm:right-8">
+            <PhoneFrame caption={undefined}>
+              <AppScreens active={step} />
+            </PhoneFrame>
+          </div>
+          <p className="mt-14 text-[12.5px] text-haze/80">{copy.directo.screens.caption}</p>
+        </div>
       </div>
     </Section>
   )
@@ -189,13 +101,34 @@ export function HomePage() {
 
   return (
     <>
-      <HeroStage />
+      <HeroPeople />
 
-      <Section tone="paper" source={OFFICIAL.kwikNews}>
-        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.2fr]">
+      <ScrollBand
+        tone="light"
+        items={h.band.map((b) => (
+          <span key={b} className="text-[clamp(1.6rem,1rem+2.4vw,3.2rem)] font-semibold tracking-[-0.035em]">
+            {b}
+          </span>
+        ))}
+      />
+
+      <CardShowcase />
+
+      <Section tone="paper" source={OFFICIAL.cards}>
+        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <Eyebrow>{h.divider.eyebrow}</Eyebrow>
+            <RevealText className={`max-w-[18ch] text-navy ${H2}`}>{h.divider.title}</RevealText>
+          </div>
+        </div>
+        <DebitCreditSlider />
+      </Section>
+
+      <Section tone="light" source={OFFICIAL.kwikNews}>
+        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <Eyebrow>{h.speed.eyebrow}</Eyebrow>
-            <RevealText className="max-w-[15ch] text-title font-semibold tracking-[-0.035em] text-navy">{h.speed.title}</RevealText>
+            <RevealText className={`max-w-[15ch] text-navy ${H2}`}>{h.speed.title}</RevealText>
             <RevealGroup>
               <p className="mt-6 max-w-[44ch] text-[18px] leading-relaxed text-slate">{h.speed.lead}</p>
               <p className="mt-6 inline-flex rounded-full bg-sky-100 px-3.5 py-1.5 text-[13px] font-medium text-sky-ink">{h.speed.badge}</p>
@@ -206,21 +139,54 @@ export function HomePage() {
               </div>
             </RevealGroup>
           </div>
-          <div className="rounded-[32px] bg-white p-4 shadow-[0_30px_80px_-40px_rgb(0_45_116/0.35)] ring-1 ring-mist sm:p-8">
-            <KwikFlow tone="light" className="w-full" />
+          <div className="rounded-[32px] bg-[linear-gradient(180deg,#F4F8FD,#E9F1FA)] p-2 ring-1 ring-mist sm:p-6">
+            <TransferFlight className="w-full" />
           </div>
         </div>
       </Section>
 
       <DirectoTeaser />
 
+      <Section tone="paper" source={OFFICIAL.branches}>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="order-2 rounded-[32px] bg-white p-2 ring-1 ring-mist sm:p-6 lg:order-1">
+            <AtmNetwork className="w-full" />
+          </div>
+          <div className="order-1 lg:order-2">
+            <Eyebrow>{h.atm.eyebrow}</Eyebrow>
+            <RevealText className={`max-w-[16ch] text-navy ${H2}`}>{h.atm.title}</RevealText>
+            <RevealGroup>
+              <p className="mt-6 max-w-[44ch] text-[18px] leading-relaxed text-slate">{h.atm.lead}</p>
+              <ul className="mt-7 space-y-3">
+                {h.atm.points.map((p) => (
+                  <li key={p} className="flex items-center gap-3 text-[16px] text-abyss">
+                    <span className="grid size-6 place-items-center rounded-full bg-sky-100 text-sky-ink">
+                      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <ButtonLink to={path(ROUTES.support)} variant="ghostDark" className="mt-8">
+                {h.atm.cta} <Arrow />
+              </ButtonLink>
+            </RevealGroup>
+          </div>
+        </div>
+      </Section>
+
       <Section tone="light" source={OFFICIAL.security}>
-        <div className="mb-14 max-w-[720px]">
-          <Eyebrow>{h.security.eyebrow}</Eyebrow>
-          <RevealText className="text-title font-semibold tracking-[-0.035em] text-navy">{h.security.title}</RevealText>
-          <RevealGroup>
-            <p className="mt-6 max-w-[52ch] text-[18px] leading-relaxed text-slate">{h.security.lead}</p>
-          </RevealGroup>
+        <div className="mb-14 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <Eyebrow>{h.security.eyebrow}</Eyebrow>
+            <RevealText className={`max-w-[15ch] text-navy ${H2}`}>{h.security.title}</RevealText>
+            <RevealGroup>
+              <p className="mt-6 max-w-[48ch] text-[18px] leading-relaxed text-slate">{h.security.lead}</p>
+            </RevealGroup>
+          </div>
+          <Padlock className="mx-auto w-full max-w-[440px]" />
         </div>
         <ScamCheck />
         <ButtonLink to={path(ROUTES.security)} variant="ghostDark" className="mt-12">
@@ -228,11 +194,24 @@ export function HomePage() {
         </ButtonLink>
       </Section>
 
+      <ScrollBand
+        tone="dark"
+        direction={1}
+        label={h.exchange.title}
+        items={rates.map((r) => (
+          <span key={r.code} className="flex items-center gap-3 text-[18px] sm:text-[22px]">
+            <Flag code={r.code} size={30} />
+            <span className="font-semibold tracking-[0.02em]">{r.code}</span>
+            <span className="text-haze tabular">{formatNumber(r.sell, locale)}</span>
+          </span>
+        ))}
+      />
+
       <Section tone="paper" source={OFFICIAL.exchange}>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Eyebrow>{h.exchange.eyebrow}</Eyebrow>
-            <RevealText className="text-title font-semibold tracking-[-0.035em] text-navy">{h.exchange.title}</RevealText>
+            <RevealText className={`text-navy ${H2}`}>{h.exchange.title}</RevealText>
           </div>
           <p className="text-[14px] text-slate tabular">
             {h.exchange.at} {time} · {formatDate(CONSULTED_ON, locale)}
@@ -240,9 +219,14 @@ export function HomePage() {
         </div>
         <RevealGroup className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {rates.slice(0, 4).map((r) => (
-            <div key={r.code} className="rounded-[24px] bg-white p-6 ring-1 ring-mist">
-              <p className="text-[15px] font-semibold tracking-[0.02em] text-navy">{r.code}</p>
-              <p className="text-[13px] text-slate">{r.name[locale]}</p>
+            <div key={r.code} className="lift rounded-[24px] bg-white p-6 ring-1 ring-mist">
+              <div className="flex items-center gap-3">
+                <Flag code={r.code} size={34} />
+                <div>
+                  <p className="text-[15px] font-semibold tracking-[0.02em] text-navy">{r.code}</p>
+                  <p className="text-[13px] text-slate">{r.name[locale]}</p>
+                </div>
+              </div>
               <dl className="mt-5 grid grid-cols-2 gap-3 tabular">
                 <div>
                   <dt className="text-[12px] text-slate">{h.exchange.buy}</dt>
@@ -261,21 +245,55 @@ export function HomePage() {
         </ButtonLink>
       </Section>
 
+      <Section tone="light" source={OFFICIAL.business}>
+        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div>
+            <Eyebrow>{h.business.eyebrow}</Eyebrow>
+            <RevealText className={`max-w-[15ch] text-navy ${H2}`}>{h.business.title}</RevealText>
+            <RevealGroup>
+              <p className="mt-6 max-w-[46ch] text-[18px] leading-relaxed text-slate">{h.business.lead}</p>
+              <ul className="mt-8 divide-y divide-mist border-y border-mist">
+                {h.business.items.map((it) => (
+                  <li key={it.t} className="py-4">
+                    <p className="text-[17px] font-semibold text-navy">{it.t}</p>
+                    <p className="mt-1 text-[15px] leading-snug text-slate">{it.d}</p>
+                  </li>
+                ))}
+              </ul>
+              <ButtonLink to={path(ROUTES.business)} variant="ghostDark" className="mt-8">
+                {h.business.cta} <Arrow />
+              </ButtonLink>
+            </RevealGroup>
+          </div>
+          <div className="relative">
+            <div className="overflow-hidden rounded-[32px]">
+              <Photo name="luanda-street" big={1200} small={700} sizes="(min-width: 1024px) 600px, 100vw" ratio="aspect-[4/3]" />
+            </div>
+            <div className="relative -mt-20 ml-auto w-[88%] rounded-[28px] bg-white/95 p-2 shadow-[0_30px_70px_-30px_rgb(0_45_116/0.45)] ring-1 ring-mist backdrop-blur sm:p-4">
+              <BusinessScene className="w-full" />
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <Section tone="navy" source={OFFICIAL.support}>
-        <div className="grid items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr]">
           <div>
             <Eyebrow tone="dark">{h.support.eyebrow}</Eyebrow>
-            <RevealText className="text-title font-semibold tracking-[-0.035em]">{h.support.title}</RevealText>
-            <a href={SUPPORT_LINE_HREF} className="press mt-8 inline-block text-[clamp(2rem,1rem+4vw,4.4rem)] font-medium tracking-[-0.03em] text-sky tabular">
+            <RevealText className={H2}>{h.support.title}</RevealText>
+            <a href={SUPPORT_LINE_HREF} className="press mt-8 inline-block text-[clamp(2.4rem,1rem+5vw,5rem)] font-medium tracking-[-0.03em] text-sky tabular">
               {SUPPORT_LINE}
             </a>
+            <RevealGroup>
+              <p className="mt-4 max-w-[40ch] text-[18px] leading-relaxed text-haze">{h.support.lead}</p>
+              <ButtonLink to={path(ROUTES.support)} variant="ghost" className="mt-8">
+                {h.support.cta} <Arrow />
+              </ButtonLink>
+            </RevealGroup>
           </div>
-          <RevealGroup>
-            <p className="max-w-[40ch] text-[18px] leading-relaxed text-haze">{h.support.lead}</p>
-            <ButtonLink to={path(ROUTES.support)} variant="ghost" className="mt-8">
-              {h.support.cta} <Arrow />
-            </ButtonLink>
-          </RevealGroup>
+          <div className="mx-auto w-full max-w-[380px] overflow-hidden rounded-[32px] ring-1 ring-white/10">
+            <Photo name="support-woman" big={900} small={500} sizes="380px" ratio="aspect-square" />
+          </div>
         </div>
       </Section>
     </>
