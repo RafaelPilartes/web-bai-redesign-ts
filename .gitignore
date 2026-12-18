@@ -6,3 +6,5 @@ dist
 captures/**/*.webm
 captures/**/*.mp4
 captures/
+.vercel
+.env*
