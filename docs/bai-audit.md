@@ -66,7 +66,7 @@ Na página inicial de Particulares, por ordem:
 2. Barra "Eu quero" (Preçário, Poupança, Crédito Habitação, Seguros…).
 3. Três destaques (BAI Directo, Wi‑Fi grátis, Preçário).
 4. "Simule o seu Crédito".
-5. Câmbios (EUR, GBP, USD, ZAR), com "Actualizado em 18/12/2026 15:52:02".
+5. Câmbios (EUR, GBP, USD, ZAR), com um rótulo "Actualizado em …". **Correcção:** esse rótulo mostra a hora a que a página é servida, não a hora de publicação das taxas (ver 2.7). A versão anterior desta auditoria dizia "15:52:02", o que não se confirma nos ficheiros guardados.
 6. "Reputação e reconhecimento" (prémios Global Finance, Euromoney, The Banker e International Bank).
 7. Rodapé.
 
@@ -184,7 +184,22 @@ Fonte: https://www.bancobai.ao/pt/particulares/servicos/internet-banking
 
 ### 2.7 Câmbio
 - A tabela de compra e venda em AKZ tem 15 moedas: AED, CAD, CHF, CNY, DKK, EUR, GBP, JPY, MZN, NAD, NOK, SEK, USD, XAF e ZAR. Tem separadores "Divisas" e "Notas".
-- Às 15:52 de 18-12-2026, o USD estava a 979,56310 (compra) e 999,15440 (venda), e o EUR a 1 049,30840 e 1 070,29460.
+- **Fonte dos valores usados no conceito:** tabela "Divisas" de https://www.bancobai.ao/pt/cambios-e-valores, descarregada a **18-12-2026 às 15:40 (hora de Luanda)**. O HTML ficou guardado nessa hora, e todos os valores abaixo estão nesse ficheiro:
+
+  | Moeda | Compra (AKZ) | Venda (AKZ) |
+  |---|---|---|
+  | USD | 979,56310 | 999,15440 |
+  | EUR | 1 049,30840 | 1 070,29460 |
+  | GBP | 1 253,43950 | 1 278,50830 |
+  | ZAR | 55,37800 | 56,48560 |
+  | CNY | 146,14480 | 149,06770 |
+  | CHF | 1 128,65950 | 1 151,23270 |
+
+- **Não há hora de publicação.** O rótulo "Actualizado em dd/mm/aaaa hh:mm:ss" que aparece nos widgets de câmbio é igual à hora do pedido. Por exemplo:
+  - `en.html`, guardado às 15:40:58, diz 15:40:57;
+  - `pt_empresas.html`, guardado às 15:40:28, diz 15:40:28.
+
+  Por isso o conceito diz "tabela consultada às 15:40" e não "publicada às". A hora "15:52" que estava antes no conceito estava errada e foi corrigida.
 - Fonte: https://www.bancobai.ao/pt/cambios-e-valores
 - **Não encontrei histórico público** de cotações no site do BAI. O gráfico do conceito usa **dados de exemplo, marcados como tal**. O valor do dia aparece com a data da consulta.
 

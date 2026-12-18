@@ -127,7 +127,7 @@ export const pt = {
       title: 'Quanto vale o kwanza hoje.',
       buy: 'Compra',
       sell: 'Venda',
-      at: 'Valores publicados às',
+      at: 'Tabela de bancobai.ao consultada às',
       cta: 'Converter e ver todas as moedas',
     },
     business: {
@@ -356,7 +356,7 @@ export const pt = {
       swap: 'Trocar moedas',
       result: 'Recebe cerca de',
       kwanza: 'Kwanza',
-      note: 'Valor indicativo com as taxas publicadas às 15:52 de 18-12-2026. Estrangeira para kwanza usa a taxa de compra; kwanza para estrangeira usa a de venda. A operação real pode ter comissões.',
+      note: 'Valor indicativo com as taxas da tabela do BAI consultada às 15:40 de 18-12-2026. Estrangeira para kwanza usa a taxa de compra; kwanza para estrangeira usa a de venda. A operação real pode ter comissões.',
     },
   },
   security: {

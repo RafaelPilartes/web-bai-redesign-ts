@@ -128,7 +128,7 @@ export const en: Copy = {
       title: 'What the kwanza is worth today.',
       buy: 'Buy',
       sell: 'Sell',
-      at: 'Rates published at',
+      at: 'bancobai.ao table read at',
       cta: 'Convert and see all currencies',
     },
     business: {
@@ -357,7 +357,7 @@ export const en: Copy = {
       swap: 'Swap currencies',
       result: 'You get about',
       kwanza: 'Kwanza',
-      note: 'Indicative amount using the rates published at 15:52 on 18-12-2026. Foreign to kwanza uses the buy rate; kwanza to foreign uses the sell rate. The real operation may carry fees.',
+      note: 'Indicative amount using the rates from BAI’s table, read at 15:40 on 18-12-2026. Foreign to kwanza uses the buy rate; kwanza to foreign uses the sell rate. The real operation may carry fees.',
     },
   },
   security: {
