@@ -30,6 +30,22 @@ export const pt = {
     home: 'Início',
     homeLabel: 'BAI, início',
     main: 'Principal',
+    more: 'Mais',
+    previews: {
+      personal: [
+        { label: 'Contas', hint: 'À Ordem, Salário, Pensionista, Simplificada', hash: 'contas' },
+        { label: 'Cartões', hint: 'Débito, crédito e pré-pagos, lado a lado', hash: 'cartoes' },
+        { label: 'Crédito', hint: 'Pessoal online, habitação, Adianta Já', hash: 'credito' },
+        { label: 'Poupança e seguros', hint: 'Depósitos a prazo e protecção', hash: 'mais' },
+      ],
+      business: [
+        { label: 'Contas e TPA', hint: 'Conta TPA+ que rende juros todos os meses', hash: 'contas' },
+        { label: 'Financiamento', hint: 'Tesouraria, investimento, Crescer Mulher', hash: 'credito' },
+        { label: 'Receber e pagar', hint: 'TPA, TPO, cobranças, pagamentos em massa', hash: 'receber' },
+      ],
+      personalCta: 'Ver tudo para particulares',
+      businessCta: 'Ver tudo para empresas',
+    },
     personal: 'Particulares',
     business: 'Empresas',
     directo: 'BAI Directo',

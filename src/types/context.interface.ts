@@ -26,8 +26,3 @@ export interface ConceptModalRequest {
 export interface ConceptModalContextValue {
   open: (request: ConceptModalRequest) => void
 }
-
-export interface TintContextValue {
-  tint: string
-  setTint: (color: string) => void
-}

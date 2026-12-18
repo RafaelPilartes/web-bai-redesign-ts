@@ -152,7 +152,7 @@ function DirectoTeaser() {
   }, [reduced])
 
   return (
-    <Section tone="tinted" source={OFFICIAL.directo}>
+    <Section tone="navy" source={OFFICIAL.directo}>
       <div className="grid items-center gap-16 lg:grid-cols-[1fr_1.1fr]">
         <div ref={ref} className="flex justify-center lg:order-2">
           <PhoneFrame className="w-full max-w-[300px] text-haze" caption={copy.directo.screens.caption}>
@@ -261,7 +261,7 @@ export function HomePage() {
         </ButtonLink>
       </Section>
 
-      <Section tone="tinted" source={OFFICIAL.support}>
+      <Section tone="navy" source={OFFICIAL.support}>
         <div className="grid items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <Eyebrow tone="dark">{h.support.eyebrow}</Eyebrow>

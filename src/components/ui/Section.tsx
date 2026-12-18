@@ -2,13 +2,13 @@ import type { ReactNode } from 'react'
 import { ConceptNote } from './ConceptNote'
 import { Container } from './Container'
 
-type Tone = 'light' | 'paper' | 'dark' | 'tinted'
+type Tone = 'light' | 'paper' | 'dark' | 'navy'
 
 const TONES: Record<Tone, string> = {
   light: 'bg-white text-abyss',
   paper: 'bg-paper text-abyss',
   dark: 'bg-abyss text-white',
-  tinted: 'tinted text-white',
+  navy: 'bg-[linear-gradient(180deg,#001A48,#000E23)] text-white',
 }
 
 interface SectionProps {
@@ -24,7 +24,7 @@ interface SectionProps {
 
 /** Content section. Every one ends with the concept note pointing to its official page. */
 export function Section({ id, tone = 'light', source, children, className = '', bare = false, labelledBy }: SectionProps) {
-  const dark = tone === 'dark' || tone === 'tinted'
+  const dark = tone === 'dark' || tone === 'navy'
   return (
     <section id={id} aria-labelledby={labelledBy} className={`relative ${TONES[tone]} ${dark ? 'grain' : ''} ${className}`}>
       {bare ? (

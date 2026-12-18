@@ -15,11 +15,11 @@ interface PageHeroProps {
   skeleton?: boolean
 }
 
-/** Dark, tinted page opening. Title reveals after the intro; visual sits on the right. */
+/** Dark page opening in the brand night blue. Title reveals after the intro; visual sits on the right. */
 export function PageHero({ eyebrow, title, lead, source, actions, visual, skeleton = false }: PageHeroProps) {
   const { copy } = useLocale()
   return (
-    <section className="tinted grain relative overflow-hidden text-white" style={{ paddingTop: 'calc(var(--strip-h) + var(--header-h))' }}>
+    <section className="grain relative overflow-hidden bg-abyss text-white" style={{ paddingTop: 'calc(var(--strip-h) + var(--header-h))' }}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-1/3 right-[-10%] size-[70vmax] rounded-full opacity-60 blur-3xl"

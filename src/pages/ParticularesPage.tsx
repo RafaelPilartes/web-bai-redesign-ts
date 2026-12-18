@@ -93,7 +93,7 @@ export function ParticularesPage() {
         </div>
       </Section>
 
-      <Section id="cartoes" tone="tinted" source={OFFICIAL.cards} labelledBy="h-cartoes">
+      <Section id="cartoes" tone="navy" source={OFFICIAL.cards} labelledBy="h-cartoes">
         <div className="mb-12 max-w-[720px]">
           <Eyebrow tone="dark">{p.sub.cards}</Eyebrow>
           <RevealText id="h-cartoes" className="text-title font-semibold tracking-[-0.035em]">

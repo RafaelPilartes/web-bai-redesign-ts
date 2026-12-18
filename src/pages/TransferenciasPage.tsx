@@ -44,7 +44,7 @@ export function TransferenciasPage() {
         </RevealGroup>
       </Section>
 
-      <Section tone="tinted" source={OFFICIAL.kwikNews}>
+      <Section tone="navy" source={OFFICIAL.kwikNews}>
         <RevealGroup className="grid gap-px overflow-hidden rounded-[28px] bg-white/10 sm:grid-cols-3">
           {t.facts.map((f) => (
             <div key={f.k} className="bg-[color-mix(in_oklab,var(--tint)_88%,white)] p-8 sm:p-10">

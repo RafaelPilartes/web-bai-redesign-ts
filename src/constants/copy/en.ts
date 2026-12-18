@@ -31,6 +31,22 @@ export const en: Copy = {
     home: 'Home',
     homeLabel: 'BAI, home',
     main: 'Main',
+    more: 'More',
+    previews: {
+      personal: [
+        { label: 'Accounts', hint: 'Current, Salary, Pensioner, Simplified', hash: 'contas' },
+        { label: 'Cards', hint: 'Debit, credit and prepaid, side by side', hash: 'cartoes' },
+        { label: 'Credit', hint: 'Online personal loan, home loan, Adianta Já', hash: 'credito' },
+        { label: 'Savings and insurance', hint: 'Term deposits and protection', hash: 'mais' },
+      ],
+      business: [
+        { label: 'Accounts and POS', hint: 'TPA+ account that pays interest monthly', hash: 'contas' },
+        { label: 'Financing', hint: 'Working capital, investment, Crescer Mulher', hash: 'credito' },
+        { label: 'Get paid and pay', hint: 'POS, online payments, collections, bulk payments', hash: 'receber' },
+      ],
+      personalCta: 'See everything for individuals',
+      businessCta: 'See everything for business',
+    },
     personal: 'Personal',
     business: 'Business',
     directo: 'BAI Directo',

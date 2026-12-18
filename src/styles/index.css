@@ -87,9 +87,9 @@ p {
   text-wrap: pretty;
 }
 
-/* Dark sections take the colour of the chosen card. */
+/* Only the section that shows the card takes the card's colour (set inline as --tint). */
 .tinted {
-  background-color: var(--tint);
+  background-color: var(--tint, #000e23);
   transition: background-color 700ms var(--ease-in-out);
 }
 
@@ -396,5 +396,46 @@ input[type='range'].range::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .caret {
     animation: none;
+  }
+}
+
+/* Header: active underline and dropdown panels. */
+.nav-underline {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-sky);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-out);
+}
+.nav-underline.is-active {
+  transform: scaleX(1);
+}
+.nav-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top left;
+  transition:
+    opacity 180ms ease,
+    transform 240ms var(--ease-out),
+    visibility 0s linear 240ms;
+}
+.nav-panel[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 180ms ease,
+    transform 240ms var(--ease-out),
+    visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel {
+    transform: none !important;
   }
 }

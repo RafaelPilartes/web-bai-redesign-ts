@@ -1,14 +1,12 @@
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
 import { en } from '../../constants/copy/en'
 import { pt } from '../../constants/copy/pt'
-import { LocaleContext, TierContext, TintContext } from '../../hooks/contexts'
+import { LocaleContext, TierContext } from '../../hooks/contexts'
 import { detectTier, saveTier } from '../../services/deviceTier'
 import type { Locale } from '../../types/locale.type'
 import type { DeviceTier } from '../../types/motion.type'
 import { ConceptModalProvider } from './ConceptModalProvider'
-
-const DEFAULT_TINT = '#000E23'
 
 export function Providers({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
@@ -40,21 +38,11 @@ export function Providers({ children }: { children: ReactNode }) {
   }, [tier])
   const tierValue = useMemo(() => ({ tier, setTier }), [tier, setTier])
 
-  // A tint belongs to the page that set it: a new page starts in the default night blue.
-  const [tinted, setTinted] = useState({ path: pathname, color: DEFAULT_TINT })
-  const tint = tinted.path === pathname ? tinted.color : DEFAULT_TINT
-  const setTint = useCallback((color: string) => setTinted({ path: window.location.pathname, color }), [])
-  useLayoutEffect(() => {
-    document.documentElement.style.setProperty('--tint', tint)
-  }, [tint])
-  const tintValue = useMemo(() => ({ tint, setTint }), [tint, setTint])
 
   return (
     <LocaleContext.Provider value={localeValue}>
       <TierContext.Provider value={tierValue}>
-        <TintContext.Provider value={tintValue}>
-          <ConceptModalProvider>{children}</ConceptModalProvider>
-        </TintContext.Provider>
+        <ConceptModalProvider>{children}</ConceptModalProvider>
       </TierContext.Provider>
     </LocaleContext.Provider>
   )
