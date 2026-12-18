@@ -1,0 +1,3 @@
+# Unofficial redesign concept. Not affiliated with Banco BAI. Do not index.
+User-agent: *
+Disallow: /
